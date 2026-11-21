@@ -437,6 +437,7 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
 .push-c{flex-wrap:wrap}
 .push-x{background:none;border:0;color:var(--apagado);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px 0;margin-left:auto}
 .ico-em{font-size:20px;line-height:1;display:inline-block;width:22px;text-align:center}
+.faixa-comecar{border-color:var(--amar);background:rgba(242,183,5,.10);margin-bottom:14px}.faixa-comecar p{margin:6px 0 10px;color:var(--apagado)}
 </style>
 
 <header class="topo">
@@ -849,6 +850,7 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
   </section>
 
   <section class="aba" id="aba-perfil" hidden>
+    <div class="card faixa-comecar" id="faixa-comecar" hidden><b>⛺ Bem-vindo! Vamos te levar até o retiro.</b><p>1. Entre ou crie sua conta · 2. Salve seu perfil · 3. Faça a pré-inscrição.</p><button type="button" class="btn forte" id="fc-ir" hidden>Já salvei meu perfil: ir para a inscrição</button></div>
     <div class="eb">Meu perfil</div>
     <h1>Quem é você no corpo</h1>
     <p class="lead">Seu perfil aparece no mural e para os outros jovens. Só você e a liderança podem alterá-lo.</p>
@@ -1107,10 +1109,13 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
     if(iosSemApp){p.textContent='No iPhone: toque em Compartilhar (□↑) → "Adicionar à Tela de Início". Depois abra o site pelo ícone e ative aqui.';tx.append(h,p);c.append(si,tx)}
     else{p.textContent='Postagens novas no Mural, avisos da liderança e quando alguém disser Amém para você.';tx.append(h,p);var bt=document.createElement('button');bt.type='button';bt.className='btn forte';bt.textContent='Ativar';bt.onclick=function(){ativarPush(bt)};c.append(si,tx,bt)}
     var x=document.createElement('button');x.type='button';x.className='push-x';x.setAttribute('aria-label','Agora não');x.textContent='Agora não';x.onclick=function(){try{localStorage.setItem('pushAdiar',String(Date.now()+7*864e5))}catch(e){}box.replaceChildren()};c.appendChild(x);box.appendChild(c)}
-  function mostrarAba(){var h=(location.hash||'').slice(1);if(/^v=/.test(h)){versoAlvo=decodeURIComponent(h.slice(2));h='rolagem';rolMontada=false}if(ABAS.indexOf(h)<0)h='inicio';
+  function destinoRetiro(){try{return sessionStorage.getItem('destino')==='retiro'}catch(e){return false}}
+  function irRetiroSeDestino(){if(!destinoRetiro())return;try{sessionStorage.removeItem('destino')}catch(e){}location.hash='#financas';setTimeout(function(){var el=$('#ret-inscr');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});toast('Agora é só fazer sua pré-inscrição no retiro! ⛺')},600)}
+  function desenharFaixaComecar(){var f=$('#faixa-comecar');if(!f)return;f.hidden=!destinoRetiro();var b=$('#fc-ir');if(b)b.hidden=!(meuId&&podeLancarProprio)}
+  function mostrarAba(){var h=(location.hash||'').slice(1);if(h==='comecar'){try{sessionStorage.setItem('destino','retiro')}catch(e){}h='perfil';try{history.replaceState(null,'','#perfil')}catch(e){}}if(/^v=/.test(h)){versoAlvo=decodeURIComponent(h.slice(2));h='rolagem';rolMontada=false}if(ABAS.indexOf(h)<0)h='inicio';
     ABAS.forEach(function(a){$('#aba-'+a).hidden=a!==h;var l=document.querySelector('[data-aba="'+a+'"]');if(a===h)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current')});
     document.querySelectorAll('.barra [data-b]').forEach(function(l){if(l.dataset.b===h)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current')});var bm=$('#b-mais');if(['inicio','agenda','leitura','mural'].indexOf(h)<0)bm.setAttribute('aria-current','page');else bm.removeAttribute('aria-current');fecharMais();
-    if(h==='rolagem'){if(!rolMontada)montarRolagem();else setTimeout(ajustarRolagem,0)}if(h==='leitura')desenharLeitura();if(h==='financas'){desenharFin();desenharRetiro();desenharTermo()}if(h==='gestao'){ativarGestao();desenharGestao()}if(h==='biblia')desenharBiblia();if(h==='perfil')desenharPerfil();if(h==='gincana')desenharGincana();if(h==='igreja')desenharIgreja();if(h==='mural'){muralVistoAnterior=lerVisto()||muralVistoAnterior;marcarVisto();try{desenharMural()}catch(e){}}window.scrollTo(0,0);}
+    if(h==='rolagem'){if(!rolMontada)montarRolagem();else setTimeout(ajustarRolagem,0)}if(h==='leitura')desenharLeitura();if(h==='financas'){desenharFin();desenharRetiro();desenharTermo()}if(h==='gestao'){ativarGestao();desenharGestao()}if(h==='biblia')desenharBiblia();if(h==='perfil')desenharPerfil();if(h==='gincana')desenharGincana();if(h==='igreja')desenharIgreja();if(h==='perfil')desenharFaixaComecar();if(h==='mural'){muralVistoAnterior=lerVisto()||muralVistoAnterior;marcarVisto();try{desenharMural()}catch(e){}}window.scrollTo(0,0);}
   function fecharMais(){var m=$('#menu-mais');if(!m)return;m.hidden=true;$('#b-mais').setAttribute('aria-expanded','false')}
   $('#b-mais').onclick=function(){var m=$('#menu-mais');var abrir=m.hidden;m.hidden=!abrir;this.setAttribute('aria-expanded',String(abrir));if(abrir)m.querySelector('a').focus()};
   $('#menu-mais').addEventListener('click',function(e){if(e.target===this)fecharMais()});
@@ -1173,7 +1178,8 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
   function termoDe(nome){var n=norm(nome);if(!n)return null;var pri=n.split(' ')[0];var achou=null;Object.keys(termos).forEach(function(u){var tj=norm(termos[u].jovem);if(tj===n||(tj.split(' ')[0]===pri&&(tj.indexOf(n)>=0||n.indexOf(tj)>=0)))achou=termos[u]});return achou}
   var inscricoes={},denuncias={},contasRes=null,cadChecado=false,semPerfil=null;
   function desenharAlertaPerfil(){var a=$('#alerta-perfil');if(!a)return;var falta=!!(meuId&&(cadChecado||editor)&&!cadastros[meuId]);a.hidden=!falta||location.hash==='#perfil'}
-  window.addEventListener('hashchange',function(){try{desenharAlertaPerfil()}catch(e){}});
+  document.addEventListener('click',function(e){if(e.target&&e.target.id==='fc-ir')irRetiroSeDestino()});
+    window.addEventListener('hashchange',function(){try{desenharAlertaPerfil()}catch(e){}});
   function idadeEm(nasc,ref){if(!nasc)return null;var n=new Date(nasc+'T12:00:00'),r=new Date(ref+'T12:00:00');var a=r.getFullYear()-n.getFullYear();if(r.getMonth()<n.getMonth()||(r.getMonth()===n.getMonth()&&r.getDate()<n.getDate()))a--;return a}
   function desenharRetiro(){montarRetiro();var logado=!!(meuId&&podeLancarProprio);var minha=meuId&&inscricoes[meuId];
     $('#ret-entrar').hidden=logado;$('#form-ret').hidden=!logado||!!(minha&&!$('#form-ret').dataset.editar);
@@ -2059,14 +2065,14 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
     $('#perfil-sem').hidden=!!meuId&&podeLancarProprio;$('#form-perfil').hidden=!(meuId&&podeLancarProprio);
     if(meuId&&podeLancarProprio&&!$('#form-perfil').dataset.carregado){$('#pf-nome').value=(meu&&meu.nome)||'';$('#pf-bio').value=(meu&&meu.bio)||'';$('#pf-vers').value=(meu&&meu.versiculo)||'';var cd=cadastros[meuId]||{};$('#pf-congr').value=cd.congregacao||'';$('#pf-batismo').value=cd.batismo||'';$('#pf-genero').value=cd.genero||'';$('#pf-nasc').value=cd.nascimento||'';$('#pf-termo').checked=!!cd.termo;$('#pf-tipo').value=cd.tipo||tipoConta||'';$('#pf-dejovem').value=cd.deJovem||deJovemConta||'';ajustarTipo();fotoJovem($('#pf-foto'),meu||{nome:$('#pf-nome').value||'?'},'g');if(meu)$('#form-perfil').dataset.carregado='1'}
     var r=$('#rostos');var ids=Object.keys(jovens);if(ids.length){r.replaceChildren();ids.sort(function(a,b){return (jovens[a].nome||'').localeCompare(jovens[b].nome||'')}).forEach(function(id){var j=jovens[id];var d=document.createElement('div');var f=document.createElement('div');fotoJovem(f,j,'p');var n=document.createElement('span');n.textContent=j.nome||'';d.append(f,n);var cj=cadastros[id];if(editor&&cj){var q=document.createElement('em');q.className='rosto-info';q.textContent=[TIPO_NOME[cj.tipo],cj.deJovem?'de '+cj.deJovem:'',cj.congregacao,cj.batismo].filter(Boolean).join(' · ');d.appendChild(q)}r.appendChild(d)})}
-    $('#compor').hidden=!(meuId&&podeLancarProprio);$('#mural-aviso').hidden=!!(meuId&&podeLancarProprio);try{desenharAniversarios()}catch(e){}try{desenharPushCard()}catch(e){}}
+    $('#compor').hidden=!(meuId&&podeLancarProprio);$('#mural-aviso').hidden=!!(meuId&&podeLancarProprio);try{desenharAniversarios()}catch(e){}try{desenharPushCard()}catch(e){}try{desenharFaixaComecar()}catch(e){}}
   var TIPO_NOME={jovem:'Jovem',pastor:'Pastor(a)',pais:'Responsável',colaborador:'Colaborador(a)'};var tipoConta='',deJovemConta='';var cadastros={},pedidos={},acoesPlano={},admins={},souDono=false,meuEmail='';
   function ajustarTipo(){var t=$('#pf-tipo').value;$('#pf-dejovem-l').hidden=t!=='pais';$('#pf-batismo-l').hidden=t!=='jovem';$('#pf-batismo').required=t==='jovem'}
   $('#pf-tipo').addEventListener('change',ajustarTipo);
   $('#pf-arq').addEventListener('change',async function(){var f=this.files[0];if(!f)return;try{fotoNova=await comprimir(f,360,0.8);fotoJovem($('#pf-foto'),{foto:fotoNova},'g')}catch(e){toast('Não consegui ler essa imagem')}});
   $('#form-perfil').addEventListener('submit',async function(ev){ev.preventDefault();if(!db||!meuId)return;var b=$('#pf-salvar');b.disabled=true;
     try{var meu=jovens[meuId]||{};var cad0=cadastros[meuId]||{};var dados={nome:$('#pf-nome').value.trim(),bio:$('#pf-bio').value.trim(),versiculo:$('#pf-vers').value.trim(),foto:(fotoNova?await guardarFoto(fotoNova,'perfil'):null)||meu.foto||null,atualizado:hojeISO()};var nasc=$('#pf-nasc').value;if(nasc)dados.aniv=nasc.slice(5);var cad={nome:dados.nome,nascimento:nasc,tipo:$('#pf-tipo').value,deJovem:$('#pf-tipo').value==='pais'?$('#pf-dejovem').value.trim():'',congregacao:$('#pf-congr').value,genero:$('#pf-genero').value,batismo:$('#pf-tipo').value==='jovem'?$('#pf-batismo').value:($('#pf-batismo').value||''),termo:$('#pf-termo').checked,termoEm:(cad0.termoEm||hojeISO()),atualizado:hojeISO()};
-      await db.doc('cadastro/'+meuId).set(cad);cadastros[meuId]=cad;await db.doc('jovens/'+meuId).set(dados);fotoNova=null;toast('Perfil salvo')}catch(e){toast('Não foi possível salvar o perfil')}b.disabled=false});
+      await db.doc('cadastro/'+meuId).set(cad);cadastros[meuId]=cad;await db.doc('jovens/'+meuId).set(dados);fotoNova=null;toast('Perfil salvo');irRetiroSeDestino()}catch(e){toast('Não foi possível salvar o perfil')}b.disabled=false});
   function assinarPosts(uid){if(postSubs[uid]||!db)return;postSubs[uid]=db.collection('mural/'+uid+'/posts').orderBy('quando','desc').limit(30).onSnapshot(function(s){posts[uid]=s.docs.map(function(d){return Object.assign({id:d.id,autor:uid},d.data())});desenharMural();if(editor&&document.querySelector('#aba-leitura:not([hidden])'))desenharSecreto()},function(){})}
   function desenharMural(){try{atualizarNovidades()}catch(e){}var box=$('#feed-mural');var todos=[];Object.keys(posts).forEach(function(u){todos=todos.concat(posts[u])});todos.sort(function(a,b){return (b.quando||'').localeCompare(a.quando||'')});
     box.replaceChildren();if(!todos.length){var v=document.createElement('p');v.className='vazio';v.textContent='Ainda não há publicações. Seja o primeiro a compartilhar uma palavra.';box.appendChild(v);return}
