@@ -438,6 +438,29 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
 .push-x{background:none;border:0;color:var(--apagado);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px 0;margin-left:auto}
 .ico-em{font-size:20px;line-height:1;display:inline-block;width:22px;text-align:center}
 .faixa-comecar{border-color:var(--amar);background:rgba(242,183,5,.10);margin-bottom:14px}.faixa-comecar p{margin:6px 0 10px;color:var(--apagado)}
+
+/* rifa */
+.rf-topo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:6px 0 14px}
+.rf-topo>div{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:12px 14px;border-top:4px solid var(--c,var(--amar))}
+.rf-topo b{display:block;font:400 28px/1.1 var(--display);padding-top:.08em}.rf-topo small{color:var(--apagado);font-size:12px}
+.rf-barra{height:12px;border-radius:99px;background:var(--fundo2);overflow:hidden;margin:8px 0 4px}.rf-barra i{display:block;height:100%;background:linear-gradient(90deg,var(--verm),var(--amar));border-radius:99px}
+.rf-vend{background:rgba(242,183,5,.12);border:1px solid rgba(242,183,5,.45);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:12px}
+.rf-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--apagado);margin:6px 0 10px}.rf-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.rf-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.rf-n{font:800 14px var(--corpo);min-height:42px;border-radius:9px;border:1px solid var(--linha);background:var(--fundo2);color:var(--texto);cursor:pointer;padding:0}
+.rf-n.sel{background:var(--amar);border-color:var(--amar);color:#17141F}
+.rf-n.r{background:rgba(58,123,213,.22);color:#9DB8E8;border-color:transparent;cursor:not-allowed}
+.rf-n.p{background:rgba(224,38,63,.2);color:#E88;border-color:transparent;cursor:not-allowed;text-decoration:line-through}
+.rf-sel{position:sticky;bottom:78px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--fundo2);border:1px solid var(--amar);border-radius:14px;padding:10px 14px;margin-top:12px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.rf-sel[hidden]{display:none}
+.rf-pix{display:flex;gap:8px;margin-top:8px}.rf-pix input{flex:1;min-width:0;font:13px monospace;background:var(--fundo);color:var(--texto);border:1px solid var(--linha);border-radius:10px;padding:10px}
+.rf-ok{background:rgba(60,179,113,.12);border:1px solid rgba(60,179,113,.5);border-radius:14px;padding:14px;margin-top:12px}
+.rf-rank{list-style:none;margin:8px 0 0;padding:0;counter-reset:r}.rf-rank li{counter-increment:r;display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--linha);font-size:14px}
+.rf-rank li:before{content:counter(r);font:400 22px var(--display);color:var(--amar);width:22px;text-align:center}.rf-rank li b{margin-left:auto}.rf-rank li.eu{color:var(--amar)}
+.rf-tab{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}.rf-tab td,.rf-tab th{padding:8px 6px;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}.rf-tab th{color:var(--apagado);font-size:11px;text-transform:uppercase}
+.rf-tab .btn{min-height:0;padding:6px 10px;font-size:12px;margin:2px}
+.rf-st{font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;white-space:nowrap}.rf-st.r{background:rgba(58,123,213,.25);color:#9DB8E8}.rf-st.p{background:rgba(60,179,113,.25);color:#8FD9AE}
+.rf-tabw{overflow-x:auto}
 </style>
 
 <header class="topo">
@@ -452,6 +475,7 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
       <a href="#agenda" data-aba="agenda">Agenda</a>
       <a href="#igreja" data-aba="igreja">Igreja</a>
       <a href="#mural" data-aba="mural">Mural<b class="bolha" hidden></b></a>
+      <a href="#rifa" data-aba="rifa">Rifa</a>
       <a href="#gincana" data-aba="gincana">Gincana</a>
       <a href="#lideranca" data-aba="lideranca">Liderança</a>
       <a href="#equipe" data-aba="equipe">Equipe</a>
@@ -473,6 +497,7 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
     <a role="menuitem" href="#biblia">📖<span>Bíblia<small>Leia qualquer livro e capítulo</small></span></a>
     <a role="menuitem" href="#rolagem">📱<span>Rolagem bíblica<small>Versículos para rolar</small></span></a>
     <a role="menuitem" href="#igreja">⛪<span>Programação da Igreja<small>Cultos e encontros da semana</small></span></a>
+    <a role="menuitem" href="#rifa">🎟️<span>Rifa dos Jovens<small>Escolha seus números</small></span></a>
     <a role="menuitem" href="#gincana">🏆<span>Gincana<small>Corrida da Fé</small></span></a>
     <a role="menuitem" href="#financas">⛺<span>Rumo ao Retiro<small>Nossa jornada até o acampamento</small></span></a>
     <a role="menuitem" href="#lideranca">💑<span>Liderança<small>Quem cuida da turma</small></span></a>
@@ -784,6 +809,64 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
     <p class="aviso bib-cred">Texto: Bíblia Livre (BLIVRE), revisão da Almeida 1819, © 2018 Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 4.0.</p>
   </section>
 
+  <section class="aba" id="aba-rifa" hidden>
+    <div class="eb">Ação entre amigos · <span id="rf-destino">Retiro de Carnaval 2027</span></div>
+    <h1>Rifa dos Jovens</h1>
+    <div class="rf-topo">
+      <div style="--c:var(--verm)"><b id="rf-premio">R$ 500</b><small>Prêmio</small></div>
+      <div style="--c:var(--amar)"><b id="rf-preco">R$ 20</b><small>Cada número</small></div>
+      <div style="--c:var(--azul)"><b id="rf-data">Em breve</b><small>Sorteio ao vivo</small></div>
+      <div style="--c:var(--roxo)"><b id="rf-vendidos">0</b><small>Números já vendidos</small></div>
+    </div>
+    <div class="rf-barra" aria-hidden="true"><i id="rf-prog" style="width:0"></i></div>
+    <p class="aviso" id="rf-carregando">Carregando os números…</p>
+    <div class="card" id="rf-embreve" hidden><h2>Em breve 🙏</h2><p class="aviso">A rifa está sendo preparada pela liderança. Assim que abrir, você escolhe seus números aqui.</p></div>
+    <div class="rf-vend" id="rf-vend" hidden></div>
+    <div class="card" id="rf-escolha" hidden>
+      <h2>Escolha seus números</h2>
+      <div class="rf-leg"><span><i style="background:var(--fundo2);border:1px solid var(--linha)"></i>Livre</span><span><i style="background:var(--amar)"></i>Escolhido</span><span><i style="background:rgba(58,123,213,.5)"></i>Reservado</span><span><i style="background:rgba(224,38,63,.5)"></i>Vendido</span></div>
+      <div class="rf-grade" id="rf-grade"></div>
+      <div class="rf-sel" id="rf-sel" hidden><span id="rf-sel-txt"></span><button class="btn forte" type="button" id="rf-continuar">Continuar</button></div>
+      <form id="rf-form" hidden>
+        <h2 style="margin-top:18px">Seus dados</h2>
+        <p class="aviso" id="rf-form-res"></p>
+        <label class="campo">Nome completo<input id="rf-nome" required maxlength="80" autocomplete="name"></label>
+        <label class="campo">WhatsApp com DDD<input id="rf-tel" type="tel" required maxlength="20" placeholder="(62) 9 0000-0000" autocomplete="tel"></label>
+        <label class="campo">Como vai pagar?<select id="rf-forma"><option value="pix">Pix agora</option><option value="dinheiro">Dinheiro com o jovem que me vendeu</option></select></label>
+        <div class="acoes" style="justify-content:flex-start;margin-top:12px"><button class="btn forte" type="submit" id="rf-enviar">Reservar números</button><button class="btn" type="button" id="rf-limpar">Limpar escolha</button></div>
+      </form>
+      <div id="rf-res"></div>
+    </div>
+    <div class="grid2">
+      <div class="card" id="rf-meu" hidden><h2>Seu link de vendedor</h2><p class="aviso">Mande este link para seus contatos. Toda compra feita por ele conta para você no ranking.</p><div class="rf-pix"><input id="rf-link" readonly><button class="btn" type="button" id="rf-copiar-link">Copiar</button></div><div class="acoes" style="justify-content:flex-start;margin-top:10px"><a class="btn forte" id="rf-zap" target="_blank" rel="noopener">Enviar no WhatsApp</a></div><h2 style="margin-top:16px">Suas vendas</h2><div id="rf-minhas" class="aviso">Nenhuma venda ainda.</div></div>
+      <div class="card" id="rf-ranking-card"><h2>Ranking de vendedores 🏆</h2><p class="aviso" id="rf-bonus-txt">Quem vender mais ganha um bônus.</p><ol class="rf-rank" id="rf-rank"></ol></div>
+    </div>
+    <div class="card so-lideranca" id="rf-adm" hidden>
+      <div class="eb">Só a liderança vê</div><h2>Tesouraria da rifa</h2>
+      <div class="kp" id="rf-adm-kp"></div>
+      <div class="chips" style="margin-top:12px" id="rf-adm-filtro"><button type="button" class="chip on" data-f="r">A confirmar</button><button type="button" class="chip" data-f="p">Pagos</button><button type="button" class="chip" data-f="">Todos</button></div>
+      <label class="campo">Buscar por nome, número ou vendedor<input id="rf-adm-busca" type="search"></label>
+      <div class="rf-tabw"><table class="rf-tab"><thead><tr><th>Nº</th><th>Comprador</th><th>Vendedor</th><th>Situação</th></tr></thead><tbody id="rf-adm-tab"></tbody></table></div>
+      <details style="margin-top:16px"><summary style="cursor:pointer;color:var(--amar);font-weight:800">Configurar a rifa</summary>
+        <form id="rf-cfg">
+          <label class="chk"><input type="checkbox" id="rc-ativo"> Rifa aberta para vendas</label>
+          <div class="ac-filtros">
+            <label class="campo">Chave Pix<input id="rc-chave" maxlength="77"></label>
+            <label class="campo">Nome de quem recebe (como no banco)<input id="rc-recebedor" maxlength="25"></label>
+            <label class="campo">Tesoureiro<input id="rc-tes" maxlength="40"></label>
+            <label class="campo">WhatsApp do tesoureiro<input id="rc-tes-tel" type="tel" maxlength="20"></label>
+            <label class="campo">Data do sorteio<input id="rc-data" type="date"></label>
+            <label class="campo">Prêmio<input id="rc-premio" maxlength="30"></label>
+            <label class="campo">Valor de cada número (R$)<input id="rc-preco" type="number" min="1" step="1"></label>
+            <label class="campo">Quantidade de números<input id="rc-total" type="number" min="10" max="2000" step="10"></label>
+            <label class="campo">Bônus do maior vendedor (R$)<input id="rc-bonus" type="number" min="0" step="10"></label>
+            <label class="campo">Horas para pagar a reserva<input id="rc-prazo" type="number" min="1" max="168"></label>
+          </div>
+          <div class="acoes" style="justify-content:flex-start;margin-top:12px"><button class="btn forte" type="submit">Salvar configuração</button></div>
+        </form>
+      </details>
+    </div>
+  </section>
   <section class="aba" id="aba-gestao" hidden>
     <div class="eb">🔒 Área exclusiva da liderança</div>
     <h1>Gestão do ministério</h1>
@@ -1037,7 +1120,7 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
   var meuId=null,jovens={},posts={},postSubs={},agenda=null,perfis=[],pontos=[],gconf={nome:'Corrida da Fé',a:'Equipe A',b:'Equipe B',meta:1000,premio:'A definir pela liderança.'},fin=null;
 
   // ---------- abas ----------
-  var ABAS=['inicio','rolagem','leitura','agenda','igreja','mural','gincana','lideranca','equipe','financas','perfil','gestao','biblia'];
+  var ABAS=['inicio','rolagem','leitura','agenda','igreja','mural','gincana','lideranca','equipe','financas','perfil','gestao','biblia','rifa'];
   var versoAlvo=null;
   var IGREJA=[[{h:'09:00',n:'Culto da Família'},{h:'19:30',n:'Culto da Família'}],[],[{h:'19:30',n:'Escola Bíblica'}],[{h:'15:00',n:'Hora Nona'}],[{h:'19:30',n:'Culto de Homens e Culto de Mulheres'}],[{h:'19:30',n:'Culto de Libertação'}],[{h:'08:00',fim:'10:00',n:'Jejum'},{h:'19:30',n:'Culto de Jovens',jov:1}]];
   var IG_ORACAO={h:'06:00',fim:'07:00',n:'Semana de Oração'};
@@ -1112,10 +1195,63 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
   function destinoRetiro(){try{return sessionStorage.getItem('destino')==='retiro'}catch(e){return false}}
   function irRetiroSeDestino(){if(!destinoRetiro())return;try{sessionStorage.removeItem('destino')}catch(e){}location.hash='#financas';setTimeout(function(){var el=$('#ret-inscr');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});toast('Agora é só fazer sua pré-inscrição no retiro! ⛺')},600)}
   function desenharFaixaComecar(){var f=$('#faixa-comecar');if(!f)return;f.hidden=!destinoRetiro();var b=$('#fc-ir');if(b)b.hidden=!(meuId&&podeLancarProprio)}
-  function mostrarAba(){var h=(location.hash||'').slice(1);if(h==='comecar'){try{sessionStorage.setItem('destino','retiro')}catch(e){}h='perfil';try{history.replaceState(null,'','#perfil')}catch(e){}}if(/^v=/.test(h)){versoAlvo=decodeURIComponent(h.slice(2));h='rolagem';rolMontada=false}if(ABAS.indexOf(h)<0)h='inicio';
+  function mostrarAba(){var h=(location.hash||'').slice(1);if(h==='comecar'){try{sessionStorage.setItem('destino','retiro')}catch(e){}h='perfil';try{history.replaceState(null,'','#perfil')}catch(e){}}if(/^rifa-/.test(h)){try{sessionStorage.setItem('rifaVend',h.slice(5))}catch(e){}h='rifa';try{history.replaceState(null,'','#rifa')}catch(e){}}if(/^v=/.test(h)){versoAlvo=decodeURIComponent(h.slice(2));h='rolagem';rolMontada=false}if(ABAS.indexOf(h)<0)h='inicio';
     ABAS.forEach(function(a){$('#aba-'+a).hidden=a!==h;var l=document.querySelector('[data-aba="'+a+'"]');if(a===h)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current')});
     document.querySelectorAll('.barra [data-b]').forEach(function(l){if(l.dataset.b===h)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current')});var bm=$('#b-mais');if(['inicio','agenda','leitura','mural'].indexOf(h)<0)bm.setAttribute('aria-current','page');else bm.removeAttribute('aria-current');fecharMais();
-    if(h==='rolagem'){if(!rolMontada)montarRolagem();else setTimeout(ajustarRolagem,0)}if(h==='leitura')desenharLeitura();if(h==='financas'){desenharFin();desenharRetiro();desenharTermo()}if(h==='gestao'){ativarGestao();desenharGestao()}if(h==='biblia')desenharBiblia();if(h==='perfil')desenharPerfil();if(h==='gincana')desenharGincana();if(h==='igreja')desenharIgreja();if(h==='perfil')desenharFaixaComecar();if(h==='mural'){muralVistoAnterior=lerVisto()||muralVistoAnterior;marcarVisto();try{desenharMural()}catch(e){}}window.scrollTo(0,0);}
+    if(h==='rolagem'){if(!rolMontada)montarRolagem();else setTimeout(ajustarRolagem,0)}if(h==='leitura')desenharLeitura();if(h==='financas'){desenharFin();desenharRetiro();desenharTermo()}if(h==='gestao'){ativarGestao();desenharGestao()}if(h==='biblia')desenharBiblia();if(h==='perfil')desenharPerfil();if(h==='gincana')desenharGincana();if(h==='igreja')desenharIgreja();if(h==='rifa')desenharRifa();if(h==='perfil')desenharFaixaComecar();if(h==='mural'){muralVistoAnterior=lerVisto()||muralVistoAnterior;marcarVisto();try{desenharMural()}catch(e){}}window.scrollTo(0,0);}
+
+  /* ===== Rifa ===== */
+  var RIFA={d:null,sel:{},filtro:'r',lista:null,ult:0};
+  function rfEsc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function rfNum(n,tot){var w=String(tot||400).length;return String(n).padStart(Math.max(3,w),'0')}
+  function rfReal(v){return 'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:2})}
+  function rfDataBR(iso){if(!iso)return 'Em breve';var p=iso.split('-');return p[2]+'/'+p[1]}
+  function rfSemAcento(t){return String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase()}
+  function rfCRC(str){var c=0xFFFF;for(var i=0;i<str.length;i++){c^=str.charCodeAt(i)<<8;for(var j=0;j<8;j++){c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}}return c.toString(16).toUpperCase().padStart(4,'0')}
+  function rfPix(chave,nome,cidade,valor,txid){function f(id,v){v=String(v);return id+String(v.length).padStart(2,'0')+v}
+    var ma=f('00','br.gov.bcb.pix')+f('01',chave);var t=f('00','01')+f('26',ma)+f('52','0000')+f('53','986')+(valor?f('54',Number(valor).toFixed(2)):'')+f('58','BR')+f('59',rfSemAcento(nome).slice(0,25)||'JOVENS IEQ')+f('60',rfSemAcento(cidade).slice(0,15)||'ALEXANIA')+f('62',f('05',(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)||'***'))+'6304';return t+rfCRC(t)}
+  async function rfCarregar(){if(!window.sbJovens)return null;try{var r=await window.sbJovens.rpc('rifa_mapa');if(r.error)throw r.error;RIFA.d=r.data;RIFA.ult=Date.now();return r.data}catch(e){return null}}
+  async function desenharRifa(){var d=RIFA.d;if(!d||Date.now()-RIFA.ult>20000)d=await rfCarregar();var car=$('#rf-carregando');if(!d){car.textContent='Não foi possível carregar a rifa agora. Tente de novo em instantes.';return}car.hidden=true;
+    var c=d.cfg||{};var tot=+c.total||400,preco=+c.preco||20;$('#rf-premio').textContent=c.premio||'R$ 500';$('#rf-preco').textContent=rfReal(preco);$('#rf-data').textContent=rfDataBR(c.sorteio);$('#rf-vendidos').textContent=d.pagos+(d.reservados?' + '+d.reservados:'');$('#rf-prog').style.width=Math.min(100,100*(d.pagos+d.reservados)/tot)+'%';if(c.destino)$('#rf-destino').textContent=c.destino;
+    $('#rf-bonus-txt').textContent=c.bonus?('Quem vender mais números pagos ganha '+rfReal(c.bonus)+'. Empate: vence quem acertou primeiro.'):'Acompanhe quem está vendendo mais.';
+    var aberto=!!c.ativo||d.admin;$('#rf-embreve').hidden=aberto;$('#rf-escolha').hidden=!aberto;
+    var vid='';try{vid=sessionStorage.getItem('rifaVend')||''}catch(e){}var vbox=$('#rf-vend');if(vid&&aberto){var vn=(jovens[vid]&&jovens[vid].nome)||'';vbox.hidden=false;vbox.innerHTML='🤝 Você está comprando com <b>'+rfEsc(vn?vn.split(' ')[0]:'um jovem da turma')+'</b>. Obrigado por abençoar o retiro!'}else vbox.hidden=true;
+    if(d.admin&&!c.ativo){vbox.hidden=false;vbox.innerHTML='🔒 <b>Modo de teste da liderança.</b> A rifa ainda está fechada para o público. Abra em “Configurar a rifa” quando estiver aprovada.'}
+    var mapa={};(d.nums||[]).forEach(function(x){mapa[x.n]=x.s});var g=$('#rf-grade');if(g.childElementCount!==tot){g.innerHTML='';for(var i=1;i<=tot;i++){var b=document.createElement('button');b.type='button';b.className='rf-n';b.dataset.n=i;b.textContent=rfNum(i,tot);b.onclick=rfToque;g.appendChild(b)}}
+    g.querySelectorAll('.rf-n').forEach(function(b){var n=+b.dataset.n,st=mapa[n];if(st)delete RIFA.sel[n];b.className='rf-n'+(st==='p'?' p':st==='r'?' r':RIFA.sel[n]?' sel':'');b.disabled=!!st;b.setAttribute('aria-label','Número '+rfNum(n,tot)+(st==='p'?' vendido':st==='r'?' reservado':RIFA.sel[n]?' escolhido':' livre'))});rfAtualizarSel();
+    var rk=$('#rf-rank');rk.innerHTML='';var lst=(d.ranking||[]).filter(function(x){return x.p>0||x.r>0}).slice(0,10);if(!lst.length)rk.innerHTML='<li style="color:var(--apagado)">Ninguém vendeu ainda. Seja o primeiro!</li>';lst.forEach(function(x){var li=document.createElement('li');if(x.eu)li.className='eu';li.innerHTML=rfEsc(x.nome)+(x.eu?' (você)':'')+'<b>'+x.p+' pago'+(x.p===1?'':'s')+(x.r?' · '+x.r+' a confirmar':'')+'</b>';rk.appendChild(li)});
+    var meu=$('#rf-meu');if(meuId&&aberto){meu.hidden=false;var link=location.origin+location.pathname+'#rifa-'+meuId;$('#rf-link').value=link;var txt='🎟️ *Rifa dos Jovens IEQ Alexânia*\nPrêmio: '+(c.premio||'R$ 500')+' · cada número '+rfReal(preco)+(c.sorteio?'\nSorteio: '+rfDataBR(c.sorteio):'')+'\nEscolha seus números e ajude no nosso retiro 🙏\n👉 '+link;$('#rf-zap').href='https://wa.me/?text='+encodeURIComponent(txt);rfMinhas()}else meu.hidden=true;
+    var adm=$('#rf-adm');adm.hidden=!d.admin;if(d.admin){rfPreencherCfg(c);rfAdm()}}
+  function rfToque(){var n=+this.dataset.n;if(this.disabled)return;if(RIFA.sel[n])delete RIFA.sel[n];else{if(Object.keys(RIFA.sel).length>=20){toast('Escolha até 20 números por vez');return}RIFA.sel[n]=1}this.classList.toggle('sel',!!RIFA.sel[n]);rfAtualizarSel()}
+  function rfAtualizarSel(){var ks=Object.keys(RIFA.sel).map(Number).sort(function(a,b){return a-b});var c=(RIFA.d&&RIFA.d.cfg)||{};var bar=$('#rf-sel');bar.hidden=!ks.length;if(!ks.length){$('#rf-form').hidden=true;return}$('#rf-sel-txt').innerHTML='<b>'+ks.length+' número'+(ks.length>1?'s':'')+'</b> · '+rfReal(ks.length*(+c.preco||20));$('#rf-form-res').textContent='Números: '+ks.map(function(n){return rfNum(n,c.total)}).join(', ')}
+  $('#rf-continuar').onclick=function(){var f=$('#rf-form');f.hidden=false;try{var sv=JSON.parse(localStorage.getItem('rifaComprador')||'{}');if(sv.nome&&!$('#rf-nome').value)$('#rf-nome').value=sv.nome;if(sv.tel&&!$('#rf-tel').value)$('#rf-tel').value=sv.tel}catch(e){}f.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){$('#rf-nome').focus()},300)};
+  $('#rf-limpar').onclick=function(){RIFA.sel={};$('#rf-form').hidden=true;$('#rf-res').innerHTML='';desenharRifa()};
+  $('#rf-form').onsubmit=async function(ev){ev.preventDefault();var ks=Object.keys(RIFA.sel).map(Number);if(!ks.length)return;var bt=$('#rf-enviar');bt.disabled=true;var nome=$('#rf-nome').value.trim(),tel=$('#rf-tel').value.trim(),forma=$('#rf-forma').value;var vid=null;try{vid=sessionStorage.getItem('rifaVend')||null}catch(e){}if(vid&&!/^[0-9a-f-]{36}$/i.test(vid))vid=null;
+    try{var r=await window.sbJovens.rpc('rifa_reservar',{p_nums:ks,p_nome:nome,p_tel:tel,p_vend:vid,p_forma:forma});if(r.error)throw r.error;var x=r.data||{};if(x.erro){toast(x.erro);bt.disabled=false;return}
+      try{localStorage.setItem('rifaComprador',JSON.stringify({nome:nome,tel:tel}))}catch(e){}
+      var ok=x.ok||[],oc=x.ocupados||[];RIFA.sel={};$('#rf-form').hidden=true;bt.disabled=false;var c=RIFA.d.cfg||{};var tot=+c.total||400;var valor=ok.length*(+c.preco||20);
+      var h='<div class="rf-ok">';if(ok.length){h+='<h2>✅ Números reservados!</h2><p style="font-size:18px;margin:6px 0"><b>'+ok.map(function(n){return rfNum(n,tot)}).join(' · ')+'</b></p><p class="aviso">Total: <b>'+rfReal(valor)+'</b>. A reserva vale por '+(c.prazoReserva||24)+' horas. Depois de confirmado o pagamento, o número fica garantido.</p>'}
+      if(oc.length)h+='<p class="aviso" style="color:var(--verm);margin-top:8px">Alguém pegou antes: '+oc.map(function(n){return rfNum(n,tot)}).join(', ')+'. Escolha outros, se quiser.</p>';
+      if(ok.length&&forma==='pix'){if(c.chave){var cod=rfPix(c.chave,c.recebedor,c.cidade,valor,'RIFA'+ok.join('').slice(0,20));h+='<h2 style="margin-top:14px">Pague com Pix</h2><p class="aviso">Copie o código abaixo e cole no app do seu banco, em “Pix copia e cola”.</p><div class="rf-pix"><input id="rf-pix-cod" readonly value="'+rfEsc(cod)+'"><button class="btn forte" type="button" id="rf-pix-copiar">Copiar</button></div><p class="aviso" style="margin-top:8px">Chave Pix: <b>'+rfEsc(c.chave)+'</b>'+(c.recebedor?' · '+rfEsc(c.recebedor):'')+'</p>'}else h+='<p class="aviso" style="margin-top:10px">A chave Pix ainda vai ser divulgada pela liderança. Guarde seus números: em breve você recebe como pagar.</p>';
+        var tt=String(c.tesTel||'').replace(/\D/g,'');if(tt){var msg='Olá! Fiz o Pix da Rifa dos Jovens. Números: '+ok.map(function(n){return rfNum(n,tot)}).join(', ')+' · '+nome+'. Segue o comprovante 🙏';h+='<div class="acoes" style="justify-content:flex-start;margin-top:10px"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+(tt.length<=11?'55':'')+tt+'?text='+encodeURIComponent(msg)+'">Enviar comprovante'+(c.tesoureiro?' para '+rfEsc(c.tesoureiro.split(' ')[0]):'')+'</a></div>'}}
+      else if(ok.length)h+='<p class="aviso" style="margin-top:10px">Entregue '+rfReal(valor)+' ao jovem que te vendeu. Quando o dinheiro chegar à tesouraria, seu número fica garantido.</p>';
+      h+='<p class="aviso" style="margin-top:10px">Que Deus abençoe sua generosidade! 💛</p></div>';$('#rf-res').innerHTML=h;var pc=$('#rf-pix-copiar');if(pc)pc.onclick=function(){rfCopiar($('#rf-pix-cod').value,'Código Pix copiado')};
+      RIFA.ult=0;await desenharRifa();$('#rf-res').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){bt.disabled=false;toast('Não foi possível reservar. Tente de novo.')}};
+  function rfCopiar(t,ok){function fb(){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');toast(ok)}catch(e){toast('Copie manualmente')}i.remove()}if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast(ok)},fb);else fb()}
+  $('#rf-copiar-link').onclick=function(){rfCopiar($('#rf-link').value,'Link copiado')};
+  async function rfMinhas(){try{var r=await window.sbJovens.rpc('rifa_minhas');if(r.error)throw r.error;var l=r.data||[];var tot=+((RIFA.d&&RIFA.d.cfg||{}).total)||400;var el=$('#rf-minhas');if(!l.length){el.textContent='Nenhuma venda ainda.';return}var pg=l.filter(function(x){return x.s==='pago'}).length;el.innerHTML='<b style="color:var(--texto)">'+pg+' pago'+(pg===1?'':'s')+' · '+(l.length-pg)+' a confirmar</b><br>'+l.map(function(x){return rfNum(x.n,tot)+' — '+rfEsc(x.nome)+(x.s==='pago'?' ✅':' ⏳')}).join('<br>')}catch(e){}}
+  function rfPreencherCfg(c){if($('#rf-cfg').dataset.ok)return;$('#rf-cfg').dataset.ok=1;$('#rc-ativo').checked=!!c.ativo;$('#rc-chave').value=c.chave||'';$('#rc-recebedor').value=c.recebedor||'';$('#rc-tes').value=c.tesoureiro||'';$('#rc-tes-tel').value=c.tesTel||'';$('#rc-data').value=c.sorteio||'';$('#rc-premio').value=c.premio||'R$ 500';$('#rc-preco').value=c.preco||20;$('#rc-total').value=c.total||400;$('#rc-bonus').value=c.bonus||0;$('#rc-prazo').value=c.prazoReserva||24}
+  $('#rf-cfg').onsubmit=async function(ev){ev.preventDefault();var c=Object.assign({},(RIFA.d&&RIFA.d.cfg)||{});c.ativo=$('#rc-ativo').checked;c.chave=$('#rc-chave').value.trim();c.recebedor=$('#rc-recebedor').value.trim();c.tesoureiro=$('#rc-tes').value.trim();c.tesTel=$('#rc-tes-tel').value.trim();c.sorteio=$('#rc-data').value;c.premio=$('#rc-premio').value.trim()||'R$ 500';c.preco=+$('#rc-preco').value||20;c.total=+$('#rc-total').value||400;c.bonus=+$('#rc-bonus').value||0;c.prazoReserva=+$('#rc-prazo').value||24;c.cidade=c.cidade||'ALEXANIA';
+    if(c.ativo&&!c.chave&&!confirm('A rifa vai abrir sem chave Pix. Continuar?'))return;try{await db.doc('rifa/config').set(c);toast('Configuração salva');RIFA.ult=0;$('#rf-grade').innerHTML='';desenharRifa()}catch(e){toast('Não foi possível salvar')}};
+  document.querySelectorAll('#rf-adm-filtro .chip').forEach(function(b){b.onclick=function(){RIFA.filtro=b.dataset.f;document.querySelectorAll('#rf-adm-filtro .chip').forEach(function(x){x.classList.toggle('on',x===b)});rfAdmTab()}});
+  $('#rf-adm-busca').oninput=function(){rfAdmTab()};
+  async function rfAdm(){try{var r=await window.sbJovens.rpc('rifa_lista');if(r.error)throw r.error;RIFA.lista=r.data||[];var c=RIFA.d.cfg||{},preco=+c.preco||20;var pg=RIFA.lista.filter(function(x){return x.s==='pago'});var din=RIFA.lista.filter(function(x){return x.s!=='pago'});
+      $('#rf-adm-kp').innerHTML='<div class="card"><div class="eb">Arrecadado</div><b style="font:400 30px var(--display)">'+rfReal(pg.length*preco)+'</b><p class="aviso">'+pg.length+(pg.length===1?' número pago':' números pagos')+'</p></div><div class="card"><div class="eb">A confirmar</div><b style="font:400 30px var(--display)">'+rfReal(din.length*preco)+'</b><p class="aviso">'+din.length+(din.length===1?' reserva':' reservas')+'</p></div>'+(function(){var liq=pg.length*preco-(parseFloat(String(c.premio||'').replace(/[^\d,]/g,'').replace(',','.'))||0)-(+c.bonus||0);return liq>=0?'<div class="card"><div class="eb">Líquido para o retiro</div><b style="font:400 30px var(--display)">'+rfReal(liq)+'</b><p class="aviso">Já descontados prêmio e bônus</p></div>':'<div class="card"><div class="eb">Para cobrir os prêmios</div><b style="font:400 30px var(--display)">faltam '+rfReal(-liq)+'</b><p class="aviso">Depois disso, tudo vai para o retiro</p></div>'})();rfAdmTab()}catch(e){$('#rf-adm-tab').innerHTML='<tr><td colspan="5">Não foi possível carregar.</td></tr>'}}
+  function rfAdmTab(){var l=RIFA.lista||[];var q=rfSemAcento($('#rf-adm-busca').value).trim();var tot=+((RIFA.d.cfg||{}).total)||400;var f=RIFA.filtro;var rows=l.filter(function(x){if(f==='r'&&x.s!=='reservado')return false;if(f==='p'&&x.s!=='pago')return false;if(q&&rfSemAcento(x.nome+' '+(x.vend||'')+' '+rfNum(x.n,tot)+' '+x.n).indexOf(q)<0)return false;return true});
+    var tb=$('#rf-adm-tab');if(!rows.length){tb.innerHTML='<tr><td colspan="4" style="color:var(--apagado)">Nada por aqui.</td></tr>';return}
+    tb.innerHTML=rows.map(function(x){var t=String(x.tel||'');var wa='https://wa.me/'+(t.length<=11?'55':'')+t;var em=new Date(x.em);var quando=em.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+em.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+      return '<tr><td><b>'+rfNum(x.n,tot)+'</b></td><td>'+rfEsc(x.nome)+'<br><a href="'+wa+'" target="_blank" rel="noopener" style="color:var(--amar)">'+rfEsc(t)+'</a></td><td>'+rfEsc(x.vend||'—')+'<br><span class="aviso">'+(x.forma==='dinheiro'?'💵 dinheiro':'Pix')+' · '+quando+'</span></td><td><span class="rf-st '+(x.s==='pago'?'p':'r')+'">'+(x.s==='pago'?'Pago':'A confirmar')+'</span><div style="margin-top:6px">'+(x.s==='pago'?'<button class="btn" data-a="pendente" data-n="'+x.n+'">Desfazer</button>':'<button class="btn forte" data-a="pago" data-n="'+x.n+'">Confirmar</button><button class="btn" data-a="liberar" data-n="'+x.n+'">Liberar</button>')+'</div></td></tr>'}).join('');
+    tb.querySelectorAll('button[data-a]').forEach(function(b){b.onclick=async function(){var a=b.dataset.a,n=+b.dataset.n;if(a==='liberar'&&!confirm('Liberar o número '+rfNum(n,tot)+'? A reserva será apagada.'))return;b.disabled=true;try{var r=await window.sbJovens.rpc('rifa_marcar',{p_num:n,p_acao:a});if(r.error)throw r.error;toast(a==='pago'?'Pagamento confirmado ✅':a==='liberar'?'Número liberado':'Voltou para a confirmar');RIFA.ult=0;await desenharRifa()}catch(e){b.disabled=false;toast('Não foi possível')}}})}
   function fecharMais(){var m=$('#menu-mais');if(!m)return;m.hidden=true;$('#b-mais').setAttribute('aria-expanded','false')}
   $('#b-mais').onclick=function(){var m=$('#menu-mais');var abrir=m.hidden;m.hidden=!abrir;this.setAttribute('aria-expanded',String(abrir));if(abrir)m.querySelector('a').focus()};
   $('#menu-mais').addEventListener('click',function(e){if(e.target===this)fecharMais()});
