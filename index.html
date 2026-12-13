@@ -461,6 +461,17 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
 .rf-tab .btn{min-height:0;padding:6px 10px;font-size:12px;margin:2px}
 .rf-st{font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;white-space:nowrap}.rf-st.r{background:rgba(58,123,213,.25);color:#9DB8E8}.rf-st.p{background:rgba(60,179,113,.25);color:#8FD9AE}
 .rf-tabw{overflow-x:auto}
+
+/* cantina */
+.ct-cat{font:400 22px var(--display);margin:16px 0 6px;padding-top:.08em;color:var(--amar)}
+.ct-it{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--linha)}
+.ct-it .em{font-size:24px;width:32px;text-align:center}.ct-it .nm{flex:1;font-weight:700;font-size:15px}.ct-it .nm small{display:block;color:var(--apagado);font-weight:400;font-size:13px}
+.ct-q{display:flex;align-items:center;gap:6px}.ct-q button{width:38px;height:38px;border-radius:50%;border:1px solid var(--linha);background:var(--fundo2);color:var(--texto);font:800 18px var(--corpo);cursor:pointer}.ct-q button.mais{background:var(--amar);color:#17141F;border-color:var(--amar)}.ct-q b{min-width:20px;text-align:center}
+.ct-ped{border:1px solid var(--linha);border-radius:12px;padding:12px;margin-top:10px;background:var(--fundo2)}
+.ct-ped.cancelado{opacity:.5}.ct-ped h3{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ct-ped .btn{min-height:0;padding:6px 12px;font-size:12px;margin:6px 4px 0 0}
+.ct-prep{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}.ct-prep div{background:var(--fundo2);border-radius:10px;padding:8px 10px;font-size:13px}.ct-prep b{font:400 24px var(--display);color:var(--amar);margin-right:6px}
+.ct-cfg-it{display:grid;grid-template-columns:auto 1fr 90px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--linha);font-size:14px}.ct-cfg-it input[type=number]{width:100%;font-size:15px;padding:8px;background:var(--fundo);color:var(--texto);border:1px solid var(--linha);border-radius:8px}
 </style>
 
 <header class="topo">
@@ -475,6 +486,7 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
       <a href="#agenda" data-aba="agenda">Agenda</a>
       <a href="#igreja" data-aba="igreja">Igreja</a>
       <a href="#mural" data-aba="mural">Mural<b class="bolha" hidden></b></a>
+      <a href="#cantina" data-aba="cantina">Cantina</a>
       <a href="#rifa" data-aba="rifa">Rifa</a>
       <a href="#gincana" data-aba="gincana">Gincana</a>
       <a href="#lideranca" data-aba="lideranca">Liderança</a>
@@ -497,6 +509,7 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
     <a role="menuitem" href="#biblia">📖<span>Bíblia<small>Leia qualquer livro e capítulo</small></span></a>
     <a role="menuitem" href="#rolagem">📱<span>Rolagem bíblica<small>Versículos para rolar</small></span></a>
     <a role="menuitem" href="#igreja">⛪<span>Programação da Igreja<small>Cultos e encontros da semana</small></span></a>
+    <a role="menuitem" href="#cantina">☕<span>Cantina<small>Peça seu café antecipado</small></span></a>
     <a role="menuitem" href="#rifa">🎟️<span>Rifa dos Jovens<small>Escolha seus números</small></span></a>
     <a role="menuitem" href="#gincana">🏆<span>Gincana<small>Corrida da Fé</small></span></a>
     <a role="menuitem" href="#financas">⛺<span>Rumo ao Retiro<small>Nossa jornada até o acampamento</small></span></a>
@@ -867,6 +880,55 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
       </details>
     </div>
   </section>
+  <section class="aba" id="aba-cantina" hidden>
+    <div class="eb">Cantina dos Jovens · cada compra ajuda o retiro</div>
+    <h1>Cantina</h1>
+    <div class="rf-topo">
+      <div style="--c:var(--amar)"><b id="ct-dom">Domingo</b><small>Próximo domingo de cantina</small></div>
+      <div style="--c:var(--azul)"><b>Peça antes</b><small id="ct-horario">Retire na cantina sem fila</small></div>
+    </div>
+    <p class="aviso" id="ct-carregando">Carregando o cardápio…</p>
+    <div class="card" id="ct-embreve" hidden><h2>Em breve ☕</h2><p class="aviso">A cantina está sendo preparada. Logo você poderá pedir seu café antecipado por aqui.</p></div>
+    <div class="rf-vend" id="ct-teste" hidden>🔒 <b>Modo de teste da liderança.</b> Os pedidos estão fechados para o público. Abra em “Configurar a cantina”.</div>
+    <div class="card" id="ct-menu" hidden>
+      <h2>Cardápio</h2><p class="aviso">Escolha os itens e a quantidade. Você paga por Pix agora ou na hora de retirar.</p>
+      <div id="ct-itens"></div>
+      <div class="rf-sel" id="ct-bar" hidden><span id="ct-bar-txt"></span><button class="btn forte" type="button" id="ct-continuar">Fazer pedido</button></div>
+      <form id="ct-form" hidden>
+        <h2 style="margin-top:18px">Seus dados</h2>
+        <p class="aviso" id="ct-resumo"></p>
+        <label class="campo">Seu nome<input id="ct-nome" required maxlength="80" autocomplete="name"></label>
+        <label class="campo">WhatsApp com DDD<input id="ct-tel" type="tel" required maxlength="20" placeholder="(62) 9 0000-0000" autocomplete="tel"></label>
+        <label class="campo">Quando vai retirar?<select id="ct-ret"><option value="antes">Antes do culto</option><option value="depois">Na saída do culto</option></select></label>
+        <label class="campo">Pagamento<select id="ct-pag"><option value="pix">Pix agora</option><option value="local">Pagar na hora de retirar</option></select></label>
+        <label class="campo">Observação (opcional)<input id="ct-obs" maxlength="200" placeholder="Ex.: café sem açúcar"></label>
+        <div class="acoes" style="justify-content:flex-start;margin-top:12px"><button class="btn forte" type="submit" id="ct-enviar">Enviar pedido</button><button class="btn" type="button" id="ct-limpar">Limpar</button></div>
+      </form>
+      <div id="ct-res"></div>
+    </div>
+    <div class="card" id="ct-meus" hidden><h2>Meus pedidos</h2><div id="ct-meus-lista"></div></div>
+    <div class="card so-lideranca" id="ct-adm" hidden>
+      <div class="eb">Só a liderança vê</div><h2>Pedidos do domingo <span id="ct-adm-dom"></span></h2>
+      <div class="kp" id="ct-adm-kp"></div>
+      <h2 style="margin-top:16px">Para preparar</h2><div class="ct-prep" id="ct-prep"></div>
+      <div class="chips" style="margin-top:14px" id="ct-filtro"><button type="button" class="chip on" data-f="abertos">Em aberto</button><button type="button" class="chip" data-f="entregue">Entregues</button><button type="button" class="chip" data-f="">Todos</button></div>
+      <div id="ct-adm-lista"></div>
+      <details style="margin-top:16px"><summary style="cursor:pointer;color:var(--amar);font-weight:800">Configurar a cantina</summary>
+        <form id="ct-cfg">
+          <label class="chk"><input type="checkbox" id="cc-ativo"> Pedidos abertos para todos</label>
+          <div class="ac-filtros">
+            <label class="campo">Chave Pix<input id="cc-chave" maxlength="77"></label>
+            <label class="campo">Nome de quem recebe<input id="cc-receb" maxlength="25"></label>
+            <label class="campo">Horário de funcionamento<input id="cc-horario" maxlength="80"></label>
+            <label class="campo">Pedidos para o domingo até (hora)<input id="cc-corte" type="number" min="0" max="12"></label>
+          </div>
+          <p class="aviso" style="margin-top:12px">Itens: marque o que está disponível e ajuste o preço.</p>
+          <div id="cc-itens"></div>
+          <div class="acoes" style="justify-content:flex-start;margin-top:12px"><button class="btn forte" type="submit">Salvar configuração</button></div>
+        </form>
+      </details>
+    </div>
+  </section>
   <section class="aba" id="aba-gestao" hidden>
     <div class="eb">🔒 Área exclusiva da liderança</div>
     <h1>Gestão do ministério</h1>
@@ -1120,7 +1182,7 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
   var meuId=null,jovens={},posts={},postSubs={},agenda=null,perfis=[],pontos=[],gconf={nome:'Corrida da Fé',a:'Equipe A',b:'Equipe B',meta:1000,premio:'A definir pela liderança.'},fin=null;
 
   // ---------- abas ----------
-  var ABAS=['inicio','rolagem','leitura','agenda','igreja','mural','gincana','lideranca','equipe','financas','perfil','gestao','biblia','rifa'];
+  var ABAS=['inicio','rolagem','leitura','agenda','igreja','mural','gincana','lideranca','equipe','financas','perfil','gestao','biblia','rifa','cantina'];
   var versoAlvo=null;
   var IGREJA=[[{h:'09:00',n:'Culto da Família'},{h:'19:30',n:'Culto da Família'}],[],[{h:'19:30',n:'Escola Bíblica'}],[{h:'15:00',n:'Hora Nona'}],[{h:'19:30',n:'Culto de Homens e Culto de Mulheres'}],[{h:'19:30',n:'Culto de Libertação'}],[{h:'08:00',fim:'10:00',n:'Jejum'},{h:'19:30',n:'Culto de Jovens',jov:1}]];
   var IG_ORACAO={h:'06:00',fim:'07:00',n:'Semana de Oração'};
@@ -1198,7 +1260,7 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
   function mostrarAba(){var h=(location.hash||'').slice(1);if(h==='comecar'){try{sessionStorage.setItem('destino','retiro')}catch(e){}h='perfil';try{history.replaceState(null,'','#perfil')}catch(e){}}if(/^rifa-/.test(h)){try{sessionStorage.setItem('rifaVend',h.slice(5))}catch(e){}h='rifa';try{history.replaceState(null,'','#rifa')}catch(e){}}if(/^v=/.test(h)){versoAlvo=decodeURIComponent(h.slice(2));h='rolagem';rolMontada=false}if(ABAS.indexOf(h)<0)h='inicio';
     ABAS.forEach(function(a){$('#aba-'+a).hidden=a!==h;var l=document.querySelector('[data-aba="'+a+'"]');if(a===h)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current')});
     document.querySelectorAll('.barra [data-b]').forEach(function(l){if(l.dataset.b===h)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current')});var bm=$('#b-mais');if(['inicio','agenda','leitura','mural'].indexOf(h)<0)bm.setAttribute('aria-current','page');else bm.removeAttribute('aria-current');fecharMais();
-    if(h==='rolagem'){if(!rolMontada)montarRolagem();else setTimeout(ajustarRolagem,0)}if(h==='leitura')desenharLeitura();if(h==='financas'){desenharFin();desenharRetiro();desenharTermo()}if(h==='gestao'){ativarGestao();desenharGestao()}if(h==='biblia')desenharBiblia();if(h==='perfil')desenharPerfil();if(h==='gincana')desenharGincana();if(h==='igreja')desenharIgreja();if(h==='rifa')desenharRifa();if(h==='perfil')desenharFaixaComecar();if(h==='mural'){muralVistoAnterior=lerVisto()||muralVistoAnterior;marcarVisto();try{desenharMural()}catch(e){}}window.scrollTo(0,0);}
+    if(h==='rolagem'){if(!rolMontada)montarRolagem();else setTimeout(ajustarRolagem,0)}if(h==='leitura')desenharLeitura();if(h==='financas'){desenharFin();desenharRetiro();desenharTermo()}if(h==='gestao'){ativarGestao();desenharGestao()}if(h==='biblia')desenharBiblia();if(h==='perfil')desenharPerfil();if(h==='gincana')desenharGincana();if(h==='igreja')desenharIgreja();if(h==='rifa')desenharRifa();if(h==='cantina')desenharCantina();if(h==='perfil')desenharFaixaComecar();if(h==='mural'){muralVistoAnterior=lerVisto()||muralVistoAnterior;marcarVisto();try{desenharMural()}catch(e){}}window.scrollTo(0,0);}
 
   /* ===== Rifa ===== */
   var RIFA={d:null,sel:{},filtro:'r',lista:null,ult:0};
@@ -1254,6 +1316,46 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
     tb.innerHTML=rows.map(function(x){var t=String(x.tel||'');var wa='https://wa.me/'+(t.length<=11?'55':'')+t;var em=new Date(x.em);var quando=em.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+em.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
       return '<tr><td><b>'+rfNum(x.n,tot)+'</b></td><td>'+rfEsc(x.nome)+'<br><a href="'+wa+'" target="_blank" rel="noopener" style="color:var(--amar)">'+rfEsc(t)+'</a></td><td>'+rfEsc(x.vend||'—')+'<br><span class="aviso">'+(x.forma==='dinheiro'?'💵 dinheiro':'Pix')+' · '+quando+'</span></td><td><span class="rf-st '+(x.s==='pago'?'p':'r')+'">'+(x.s==='pago'?'Pago':'A confirmar')+'</span>'+(x.s!=='pago'&&(Date.now()-em)>((+(RIFA.d.cfg||{}).prazoReserva||24)*3600000)?' <span class="rf-st" style="background:rgba(224,38,63,.25);color:#F99">Prazo vencido</span>':'')+'<div style="margin-top:6px">'+(x.s==='pago'?'<button class="btn" data-a="pendente" data-n="'+x.n+'">Desfazer</button>':'<button class="btn forte" data-a="pago" data-n="'+x.n+'">Confirmar</button><button class="btn" data-a="liberar" data-n="'+x.n+'">Liberar</button>')+'</div></td></tr>'}).join('');
     tb.querySelectorAll('button[data-a]').forEach(function(b){b.onclick=async function(){var a=b.dataset.a,n=+b.dataset.n;if(a==='liberar'&&!confirm('Liberar o número '+rfNum(n,tot)+'? A reserva será apagada.'))return;b.disabled=true;try{var r=await window.sbJovens.rpc('rifa_marcar',{p_num:n,p_acao:a});if(r.error)throw r.error;toast(a==='pago'?'Pagamento confirmado ✅':a==='liberar'?'Número liberado':'Voltou para a confirmar');RIFA.ult=0;await desenharRifa()}catch(e){b.disabled=false;toast('Não foi possível')}}})}
+
+  /* ===== Cantina ===== */
+  var CT={d:null,q:{},filtro:'abertos',lista:null};
+  function ctItens(){return (((CT.d||{}).cfg||{}).itens||[]).filter(function(x){return x.ativo!==false})}
+  function ctDataBR(iso){if(!iso)return '';var p=String(iso).slice(0,10).split('-');return p[2]+'/'+p[1]}
+  function ctLerMeus(){try{return JSON.parse(localStorage.getItem('cantinaMeus')||'[]')}catch(e){return []}}
+  async function desenharCantina(){var r;try{r=await window.sbJovens.rpc('cantina_info');if(r.error)throw r.error}catch(e){$('#ct-carregando').textContent='Não foi possível carregar a cantina agora.';return}
+    CT.d=r.data;var c=CT.d.cfg||{};$('#ct-carregando').hidden=true;$('#ct-dom').textContent=ctDataBR(CT.d.domingo);if(c.horario)$('#ct-horario').textContent=c.horario;
+    var aberto=!!c.ativo||CT.d.admin;$('#ct-embreve').hidden=aberto;$('#ct-menu').hidden=!aberto;$('#ct-teste').hidden=!(CT.d.admin&&!c.ativo);
+    var box=$('#ct-itens');box.innerHTML='';var cats={};ctItens().forEach(function(x){(cats[x.cat||'Outros']=cats[x.cat||'Outros']||[]).push(x)});
+    Object.keys(cats).forEach(function(k){var h=document.createElement('div');h.className='ct-cat';h.textContent=k;box.appendChild(h);cats[k].forEach(function(x){var d=document.createElement('div');d.className='ct-it';d.innerHTML='<span class="em" aria-hidden="true">'+rfEsc(x.e||'•')+'</span><span class="nm">'+rfEsc(x.n)+'<small>'+rfReal(x.preco)+'</small></span><span class="ct-q"><button type="button" aria-label="Tirar '+rfEsc(x.n)+'">−</button><b>'+(CT.q[x.id]||0)+'</b><button type="button" class="mais" aria-label="Adicionar '+rfEsc(x.n)+'">+</button></span>';var bs=d.querySelectorAll('button');bs[0].onclick=function(){ctMudar(x.id,-1,d)};bs[1].onclick=function(){ctMudar(x.id,1,d)};box.appendChild(d)})});
+    ctBarra();ctMeus();var adm=$('#ct-adm');adm.hidden=!CT.d.admin;if(CT.d.admin){ctPreencherCfg(c);ctAdm()}}
+  function ctMudar(id,dl,el){var q=Math.max(0,Math.min(20,(CT.q[id]||0)+dl));if(q)CT.q[id]=q;else delete CT.q[id];el.querySelector('.ct-q b').textContent=q;ctBarra()}
+  function ctTotal(){var t=0,n=0;ctItens().forEach(function(x){var q=CT.q[x.id]||0;t+=q*x.preco;n+=q});return {t:t,n:n}}
+  function ctBarra(){var o=ctTotal();$('#ct-bar').hidden=!o.n;if(!o.n){$('#ct-form').hidden=true;return}$('#ct-bar-txt').innerHTML='<b>'+o.n+' ite'+(o.n>1?'ns':'m')+'</b> · '+rfReal(o.t);$('#ct-resumo').textContent=ctItens().filter(function(x){return CT.q[x.id]}).map(function(x){return CT.q[x.id]+'× '+x.n}).join(' · ')+' — total '+rfReal(o.t)}
+  $('#ct-continuar').onclick=function(){$('#ct-form').hidden=false;try{var sv=JSON.parse(localStorage.getItem('rifaComprador')||'{}');if(sv.nome&&!$('#ct-nome').value)$('#ct-nome').value=sv.nome;if(sv.tel&&!$('#ct-tel').value)$('#ct-tel').value=sv.tel}catch(e){}if(!$('#ct-nome').value&&meuId&&jovens[meuId])$('#ct-nome').value=jovens[meuId].nome||'';$('#ct-form').scrollIntoView({behavior:'smooth',block:'start'})};
+  $('#ct-limpar').onclick=function(){CT.q={};$('#ct-res').innerHTML='';desenharCantina()};
+  $('#ct-form').onsubmit=async function(ev){ev.preventDefault();var itens=Object.keys(CT.q).map(function(k){return {id:k,q:CT.q[k]}});if(!itens.length)return;var bt=$('#ct-enviar');bt.disabled=true;var nome=$('#ct-nome').value.trim(),tel=$('#ct-tel').value.trim(),pag=$('#ct-pag').value,ret=$('#ct-ret').value;
+    try{var r=await window.sbJovens.rpc('cantina_pedir',{p_itens:itens,p_nome:nome,p_tel:tel,p_retirada:ret,p_pagamento:pag,p_obs:$('#ct-obs').value});if(r.error)throw r.error;var x=r.data||{};bt.disabled=false;if(x.erro){toast(x.erro);return}
+      try{localStorage.setItem('rifaComprador',JSON.stringify({nome:nome,tel:tel}));var ms=ctLerMeus();ms.unshift({id:x.id,tel:tel});localStorage.setItem('cantinaMeus',JSON.stringify(ms.slice(0,10)))}catch(e){}
+      CT.q={};$('#ct-form').hidden=true;$('#ct-obs').value='';var c=CT.d.cfg||{};
+      var h='<div class="rf-ok"><h2>✅ Pedido nº '+x.id+' enviado!</h2><p style="margin:6px 0">'+(x.itens||[]).map(function(i){return i.q+'× '+rfEsc(i.n)}).join('<br>')+'</p><p class="aviso">Total <b>'+rfReal(x.total)+'</b> · retirada no domingo '+ctDataBR(x.domingo)+(ret==='depois'?' na saída do culto':' antes do culto')+'. Na cantina, é só dizer seu nome ou o número do pedido.</p>';
+      var chave=c.chave||'';if(pag==='pix'){if(chave){var cod=rfPix(chave,c.recebedor,c.cidade,x.total,'CANTINA'+x.id);h+='<h2 style="margin-top:14px">Pague com Pix</h2><p class="aviso">Copie e cole no app do seu banco, em “Pix copia e cola”.</p><div class="rf-pix"><input id="ct-pix-cod" readonly value="'+rfEsc(cod)+'"><button class="btn forte" type="button" id="ct-pix-copiar">Copiar</button></div>'}else h+='<p class="aviso" style="margin-top:10px">A chave Pix será informada na cantina. Você também pode pagar na hora.</p>'}
+      h+='<p class="aviso" style="margin-top:10px">Obrigado por abençoar os jovens! 💛</p></div>';$('#ct-res').innerHTML=h;var pc=$('#ct-pix-copiar');if(pc)pc.onclick=function(){rfCopiar($('#ct-pix-cod').value,'Código Pix copiado')};await desenharCantina();$('#ct-res').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){bt.disabled=false;toast('Não foi possível enviar o pedido.')}};
+  var CT_ST={novo:'Recebido',pago:'Pago',entregue:'Entregue',cancelado:'Cancelado'};
+  async function ctMeus(){var ms=ctLerMeus();var card=$('#ct-meus');if(!ms.length){card.hidden=true;return}var out=[];for(var i=0;i<Math.min(ms.length,5);i++){try{var r=await window.sbJovens.rpc('cantina_meu',{p_id:ms[i].id,p_tel:ms[i].tel});if(r.data)out.push(r.data)}catch(e){}}card.hidden=!out.length;$('#ct-meus-lista').innerHTML=out.map(function(p){return '<div class="ct-ped"><h3><span>Pedido nº '+p.id+' · domingo '+ctDataBR(p.domingo)+'</span><span class="rf-st '+(p.status==='novo'?'r':'p')+'">'+CT_ST[p.status]+'</span></h3><div class="aviso">'+(p.itens||[]).map(function(i){return i.q+'× '+rfEsc(i.n)}).join(' · ')+' — '+rfReal(p.total)+'</div></div>'}).join('')}
+  function ctPreencherCfg(c){var f=$('#ct-cfg');if(f.dataset.ok)return;f.dataset.ok=1;$('#cc-ativo').checked=!!c.ativo;$('#cc-chave').value=c.chave||'';$('#cc-receb').value=c.recebedor||'';$('#cc-horario').value=c.horario||'';$('#cc-corte').value=c.corteHora==null?8:c.corteHora;
+    $('#cc-itens').innerHTML=(c.itens||[]).map(function(x,i){return '<label class="ct-cfg-it"><input type="checkbox" data-i="'+i+'"'+(x.ativo===false?'':' checked')+'><span>'+rfEsc((x.e||'')+' '+x.n)+'</span><input type="number" min="0" step="0.5" data-p="'+i+'" value="'+x.preco+'" aria-label="Preço de '+rfEsc(x.n)+'"></label>'}).join('')}
+  $('#ct-cfg').onsubmit=async function(ev){ev.preventDefault();var c=JSON.parse(JSON.stringify(CT.d.cfg||{}));c.ativo=$('#cc-ativo').checked;c.chave=$('#cc-chave').value.trim();c.recebedor=$('#cc-receb').value.trim();c.horario=$('#cc-horario').value.trim();c.corteHora=+$('#cc-corte').value||8;c.cidade=c.cidade||'ALEXANIA';
+    (c.itens||[]).forEach(function(x,i){x.ativo=!!document.querySelector('#cc-itens [data-i="'+i+'"]').checked;x.preco=+document.querySelector('#cc-itens [data-p="'+i+'"]').value||x.preco});
+    try{await db.doc('cantina/config').set(c);toast('Configuração salva');$('#ct-cfg').dataset.ok='';desenharCantina()}catch(e){toast('Não foi possível salvar')}};
+  document.querySelectorAll('#ct-filtro .chip').forEach(function(b){b.onclick=function(){CT.filtro=b.dataset.f;document.querySelectorAll('#ct-filtro .chip').forEach(function(x){x.classList.toggle('on',x===b)});ctAdmLista()}});
+  async function ctAdm(){try{var r=await window.sbJovens.rpc('cantina_lista');if(r.error)throw r.error;CT.lista=r.data.pedidos||[];$('#ct-adm-dom').textContent=ctDataBR(r.data.domingo);
+    var val=CT.lista.filter(function(p){return p.status!=='cancelado'});var tot=val.reduce(function(a,p){return a+ +p.total},0);var pg=val.filter(function(p){return p.status==='pago'||(p.status==='entregue')}).reduce(function(a,p){return a+ +p.total},0);
+    $('#ct-adm-kp').innerHTML='<div class="card"><div class="eb">Pedidos</div><b style="font:400 30px var(--display)">'+val.length+'</b></div><div class="card"><div class="eb">Total pedido</div><b style="font:400 30px var(--display)">'+rfReal(tot)+'</b></div><div class="card"><div class="eb">Já recebido</div><b style="font:400 30px var(--display)">'+rfReal(pg)+'</b></div>';
+    var prep={};val.filter(function(p){return p.status!=='entregue'}).forEach(function(p){(p.itens||[]).forEach(function(i){prep[i.n]=(prep[i.n]||0)+i.q})});var ks=Object.keys(prep).sort(function(a,b){return prep[b]-prep[a]});$('#ct-prep').innerHTML=ks.length?ks.map(function(k){return '<div><b>'+prep[k]+'</b>'+rfEsc(k)+'</div>'}).join(''):'<div style="color:var(--apagado)">Nada a preparar ainda.</div>';ctAdmLista()}catch(e){$('#ct-adm-lista').innerHTML='<p class="aviso">Não foi possível carregar os pedidos.</p>'}}
+  function ctAdmLista(){var f=CT.filtro;var l=(CT.lista||[]).filter(function(p){if(f==='abertos')return p.status==='novo'||p.status==='pago';if(f)return p.status===f;return true});var el=$('#ct-adm-lista');if(!l.length){el.innerHTML='<p class="aviso" style="margin-top:10px">Nenhum pedido aqui.</p>';return}
+    el.innerHTML=l.map(function(p){var t=String(p.tel||'');return '<div class="ct-ped '+p.status+'"><h3><span>nº '+p.id+' · '+rfEsc(p.nome)+'</span><span class="rf-st '+(p.status==='novo'?'r':'p')+'">'+CT_ST[p.status]+'</span></h3><div style="font-size:14px">'+(p.itens||[]).map(function(i){return '<b>'+i.q+'×</b> '+rfEsc(i.n)}).join(' · ')+'</div><div class="aviso" style="margin-top:4px">'+rfReal(p.total)+' · '+(p.pagamento==='pix'?'Pix':'paga na hora')+' · '+(p.retirada==='depois'?'na saída':'antes do culto')+(p.obs?' · “'+rfEsc(p.obs)+'”':'')+' · <a href="https://wa.me/'+(t.length<=11?'55':'')+t+'" target="_blank" rel="noopener" style="color:var(--amar)">WhatsApp</a></div>'+
+      (p.status==='novo'?'<button class="btn forte" data-s="pago" data-id="'+p.id+'">Pago</button>':'')+(p.status!=='entregue'&&p.status!=='cancelado'?'<button class="btn'+(p.status==='pago'?' forte':'')+'" data-s="entregue" data-id="'+p.id+'">Entregue</button><button class="btn" data-s="cancelado" data-id="'+p.id+'">Cancelar</button>':'<button class="btn" data-s="novo" data-id="'+p.id+'">Reabrir</button>')+'</div>'}).join('');
+    el.querySelectorAll('button[data-s]').forEach(function(b){b.onclick=async function(){if(b.dataset.s==='cancelado'&&!confirm('Cancelar o pedido nº '+b.dataset.id+'?'))return;b.disabled=true;try{var r=await window.sbJovens.rpc('cantina_marcar',{p_id:+b.dataset.id,p_status:b.dataset.s});if(r.error)throw r.error;ctAdm()}catch(e){b.disabled=false;toast('Não foi possível')}}})}
   function fecharMais(){var m=$('#menu-mais');if(!m)return;m.hidden=true;$('#b-mais').setAttribute('aria-expanded','false')}
   $('#b-mais').onclick=function(){var m=$('#menu-mais');var abrir=m.hidden;m.hidden=!abrir;this.setAttribute('aria-expanded',String(abrir));if(abrir)m.querySelector('a').focus()};
   $('#menu-mais').addEventListener('click',function(e){if(e.target===this)fecharMais()});
