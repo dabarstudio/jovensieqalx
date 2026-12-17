@@ -474,6 +474,7 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
 .ct-ped .btn{min-height:0;padding:6px 12px;font-size:12px;margin:6px 4px 0 0}
 .ct-prep{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}.ct-prep div{background:var(--fundo2);border-radius:10px;padding:8px 10px;font-size:13px}.ct-prep b{font:400 24px var(--display);color:var(--amar);margin-right:6px}
 .ct-cfg-it{display:grid;grid-template-columns:auto 1fr 90px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--linha);font-size:14px}.ct-cfg-it input[type=number]{width:100%;font-size:15px;padding:8px;background:var(--fundo);color:var(--texto);border:1px solid var(--linha);border-radius:8px}
+.culto.sem{opacity:.62}.culto.adef .t{color:var(--apagado);font-style:italic}.culto.estudo .t{color:#9DB8E8}
 </style>
 
 <header class="topo">
@@ -2297,9 +2298,9 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
     Object.keys(porMes).sort().forEach(function(m){var cs=porMes[m];var ano=m.slice(0,4);var card=document.createElement('div');card.className='mes';
       if(!anoVisto[ano]&&Object.keys(porMes).some(function(k){return k.slice(0,4)!==ano})){anoVisto[ano]=1;var ha=document.createElement('h2');ha.className='titulo-sec ag-ano';ha.textContent=ano==='2026'?'Ainda em 2026':'Programação '+ano;if(ano!=='2026'){var hw=document.createElement('div');hw.className='ag-ano';hw.appendChild(ha);var nt=document.createElement('p');nt.className='aviso';nt.textContent='⏳ Os temas de '+ano+' estão sendo definidos e revistos pela liderança e podem mudar.';hw.appendChild(nt);ha=hw}card.dataset.ano=ano;card.ano=ha}
       var h=document.createElement('h2');h.textContent=MES_NOME[+m.slice(5,7)]+(ano!=='2027'?' de '+ano:'');var sr=document.createElement('div');sr.className='serie';sr.textContent=cs[0].serie||'';card.append(h,sr);
-      cs.forEach(function(c){if(filtroAg==='esp'&&!(c.evento||ESPECIAL.test(c.tema)))return;if(filtroAg==='prox'&&(c.fim||c.data)<hoje)return;var r=document.createElement('button');r.type='button';r.setAttribute('aria-expanded','false');r.className='culto'+((c.fim||c.data)<hoje?' passado':'')+(c===prox?' prox':'')+((c.evento||ESPECIAL.test(c.tema))?' esp':'');
+      cs.forEach(function(c){if(filtroAg==='esp'&&!(c.evento||ESPECIAL.test(c.tema)))return;if(filtroAg==='prox'&&(c.fim||c.data)<hoje)return;var r=document.createElement('button');r.type='button';r.setAttribute('aria-expanded','false');r.className='culto'+((c.fim||c.data)<hoje?' passado':'')+(c===prox?' prox':'')+((c.evento||ESPECIAL.test(c.tema))&&!c.semCulto?' esp':'')+(c.semCulto?' sem':'')+(c.aDefinir?' adef':'')+(c.estudo?' estudo':'');
         var d=document.createElement('div');d.className='d';d.textContent=c.data.slice(8,10);var sm=document.createElement('small');sm.textContent=c.fim?'a '+c.fim.slice(8,10):'sáb';d.appendChild(sm);
-        var t=document.createElement('div');t.className='t';t.textContent=c.tema;r.append(d,t);var det=detalheCulto(c);det.hidden=true;r.onclick=function(){var ab=det.hidden;det.hidden=!ab;r.setAttribute('aria-expanded',String(ab))};card.append(r,det)});if(card.querySelectorAll('.culto').length===0)return;
+        var t=document.createElement('div');t.className='t';t.textContent=(c.estudo?'👥 ':c.semCulto?'💑 ':'')+c.tema;r.append(d,t);var det=detalheCulto(c);det.hidden=true;r.onclick=function(){var ab=det.hidden;det.hidden=!ab;r.setAttribute('aria-expanded',String(ab))};card.append(r,det)});if(card.querySelectorAll('.culto').length===0)return;
       if(card.ano)box.appendChild(card.ano);box.appendChild(card)});
     if(prox){$('#prox-tema').textContent=prox.tema;$('#prox-info').textContent=prox.data.split('-').reverse().join('/')+(prox.fim?' a '+prox.fim.split('-').reverse().join('/'):'')+' · série '+(prox.serie||'')}}
 

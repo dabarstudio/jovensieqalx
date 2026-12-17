@@ -1,4 +1,4 @@
-const C='jovens27-va3';const BASE=['./','index.html','supabase.js','591.supabase.js','config.js','ponte.js','fontes/fontes.css','fontes/bebas.woff2','fontes/nunito-400.woff2','fontes/nunito-700.woff2','fontes/nunito-800.woff2','icone-192.png'];
+const C='jovens27-va4';const BASE=['./','index.html','supabase.js','591.supabase.js','config.js','ponte.js','fontes/fontes.css','fontes/bebas.woff2','fontes/nunito-400.woff2','fontes/nunito-700.woff2','fontes/nunito-800.woff2','icone-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(BASE)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
