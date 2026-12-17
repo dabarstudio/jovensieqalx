@@ -143,7 +143,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .camp-rod{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 /* missão cardápio */
 .missao .mt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-@media (max-width:520px){.missao .mt{grid-template-columns:1fr}}
+@media (max-width:520px){.missao .mt{grid-template-columns:1fr 1fr;gap:8px}.mteq{padding:10px}.mteq .pc{font-size:32px}.mteq .sub{font-size:11px}}
 .mteq{border-radius:14px;padding:14px;background:var(--fundo2);border:1px solid var(--linha);display:flex;flex-direction:column;gap:8px}
 .mteq .n{font-weight:800;font-size:14px}.mteq .pc{font-family:var(--display);font-size:44px;line-height:.9}.mteq .pc small{font:13px var(--corpo);color:var(--apagado);margin-left:6px}
 .mbar{height:12px;border-radius:6px;background:rgba(255,253,246,.1);overflow:hidden}.mbar i{display:block;height:100%;border-radius:6px;transition:width .6s}
@@ -162,11 +162,13 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .mregras{margin:12px 0 0;padding-left:18px;font-size:13px;color:var(--apagado);display:flex;flex-direction:column;gap:4px}
 .mlog{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:260px;overflow:auto}
 /* gincana */
-.placar{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
-@media (max-width:640px){.placar{grid-template-columns:1fr}.vs{display:none}}
+.placar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;align-items:stretch}
+@media (max-width:520px){.placar{grid-template-columns:1fr 1fr}}
+.time .ico{font-size:26px;line-height:1}
+.time .pos{font-size:12px;color:var(--apagado);font-weight:800}
 .time{border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;border:1px solid var(--linha)}
 .time .tn{font-family:var(--display);font-size:30px;line-height:1}
-.time .pts{font-family:var(--display);font-size:72px;line-height:.9}
+.time .pts{font-family:var(--display);font-size:56px;line-height:.9}
 .time .pts small{font-family:var(--corpo);font-size:13px;color:var(--apagado);margin-left:6px}
 .time .lider{position:absolute;top:14px;right:14px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:99px;background:var(--amar);color:#17141F}
 .vs{align-self:center;font-family:var(--display);font-size:34px;color:var(--apagado)}
@@ -616,17 +618,13 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
   <section class="aba" id="aba-gincana" hidden>
     <div class="eb">Gincana dos Jovens · o ano inteiro</div>
     <h1 id="g-titulo">Corrida da Fé</h1>
-    <p class="lead">“Corramos com perseverança a carreira que nos está proposta.” Hebreus 12:1. Duas equipes somam pontos ao longo de 2027, e quem chegar na frente ganha a premiação do fim do ano.</p>
-    <div class="placar" id="placar">
-      <div class="time card" data-time="a"><span class="lider" hidden>Na frente</span><div class="tn">Equipe A</div><div class="pts">0<small>pontos</small></div></div>
-      <div class="vs">×</div>
-      <div class="time card" data-time="b"><span class="lider" hidden>Na frente</span><div class="tn">Equipe B</div><div class="pts">0<small>pontos</small></div></div>
-    </div>
+    <p class="lead">“Corramos com perseverança a carreira que nos está proposta.” Hebreus 12:1. Quatro equipes, uma para cada Evangelho, somam pontos ao longo de 2027, e quem chegar na frente ganha a premiação do fim do ano.</p>
+    <div class="placar" id="placar"></div>
     <div class="card"><h2>A corrida até a premiação</h2><p class="aviso">Cada equipe avança na trilha conforme soma pontos. A linha de chegada é a meta do ano.</p><div class="trilha" id="trilha"></div></div>
     <div class="card missao" id="missao">
       <div class="eb">Missão Cardápio · Retiro 2027</div>
-      <h2 style="margin-top:6px">Cada equipe abastece metade da cozinha</h2>
-      <p class="aviso">Como em Atos 2:44-45, quando os irmãos repartiam o que tinham conforme a necessidade de cada um. A lista abaixo saiu do cardápio do retiro e foi dividida igualmente entre as duas equipes.</p>
+      <h2 style="margin-top:6px">Cada equipe abastece uma parte da cozinha</h2>
+      <p class="aviso">Como em Atos 2:44-45, quando os irmãos repartiam o que tinham conforme a necessidade de cada um. A lista abaixo saiu do cardápio do retiro e foi dividida igualmente entre as quatro equipes.</p>
       <div class="mt" id="m-times"></div>
       <div class="mprazo" id="m-prazo"></div>
       <div id="m-grupos"></div>
@@ -1148,8 +1146,7 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
 <dialog id="dlg-g">
   <h3 style="font-family:var(--display);font-weight:400;font-size:30px;margin:0">Equipes e prêmio</h3>
   <label class="campo">Nome da competição<input id="g-nome" type="text" maxlength="40"></label>
-  <label class="campo">Nome da equipe A<input id="g-a" type="text" maxlength="30"></label>
-  <label class="campo">Nome da equipe B<input id="g-b" type="text" maxlength="30"></label>
+  <div id="g-eqs"></div>
   <label class="campo">Meta de pontos do ano<input id="g-meta" type="number" min="10" step="10"></label>
   <label class="campo">Premiação<input id="g-premio-in" type="text" maxlength="120"></label>
   <div class="acoes"><button class="btn" id="g-cancelar">Cancelar</button><button class="btn forte" id="g-salvar">Salvar</button></div>
@@ -1177,9 +1174,12 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
     {id:'lid2026',nome:'Liderança 2026',cor:'#C9CED6'}
   ];
   var CATS=['Presença no culto','Versículo decorado','Quiz bíblico','Visitante trazido','Desafio da semana','Serviço na igreja','Gincana do retiro'];
-  var COR_EQ={a:'#E0263F',b:'#3A7BD5'};
+  var COR_EQ={a:'#E0263F',b:'#3A7BD5',mateus:'#E2231A',marcos:'#F7D000',lucas:'#3D6BFF',joao:'#A456C9'};
+  var ICO_EQ={mateus:'👼',marcos:'🦁',lucas:'🐂',joao:'🦅'};
+  function EQS(){return (gconf.equipes&&gconf.equipes.length)?gconf.equipes:['a','b']}
+  function nomeEq(k){return gconf[k]||k}
   var db=null,assets=null,user=null,editor=false,podeLancar=false,podeLancarProprio=false;
-  var meuId=null,jovens={},posts={},postSubs={},agenda=null,perfis=[],pontos=[],gconf={nome:'Corrida da Fé',a:'Equipe A',b:'Equipe B',meta:1000,premio:'A definir pela liderança.'},fin=null;
+  var meuId=null,jovens={},posts={},postSubs={},agenda=null,perfis=[],pontos=[],gconf={nome:'Corrida da Fé',equipes:['mateus','marcos','lucas','joao'],mateus:'Mateus',marcos:'Marcos',lucas:'Lucas',joao:'João',meta:1000,premio:'A definir pela liderança.'},fin=null;
 
   // ---------- abas ----------
   var ABAS=['inicio','rolagem','leitura','agenda','igreja','mural','gincana','lideranca','equipe','financas','perfil','gestao','biblia','rifa','cantina'];
@@ -1808,14 +1808,14 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
   var M_ITENS=[{"id":"pernil","nome":"Pernil","un":"kg","total":26,"preco":20,"grupo":"Carnes","sug":0},{"id":"coxa","nome":"Coxa e sobrecoxa","un":"kg","total":38,"preco":12,"grupo":"Carnes","sug":0},{"id":"peito","nome":"Peito de frango","un":"kg","total":16,"preco":18,"grupo":"Carnes","sug":0},{"id":"toscana","nome":"Linguiça toscana","un":"kg","total":8,"preco":22,"grupo":"Carnes","sug":0},{"id":"lfina","nome":"Linguiça fina","un":"kg","total":2,"preco":20,"grupo":"Carnes","sug":0},{"id":"calabresa","nome":"Calabresa","un":"un","total":6,"preco":10,"grupo":"Carnes","sug":0},{"id":"toucinho","nome":"Toucinho","un":"kg","total":2,"preco":15,"grupo":"Carnes","sug":0},{"id":"salsicha","nome":"Salsicha","un":"kg","total":10,"preco":12,"grupo":"Carnes","sug":0},{"id":"bolonha","nome":"Mortadela bolonha","un":"peça","total":4,"preco":40,"grupo":"Carnes","sug":0},{"id":"paof","nome":"Pão francês","un":"un","total":620,"preco":0.8,"grupo":"Pães e lanches","sug":0},{"id":"paoq","nome":"Pão de queijo","un":"kg","total":20,"preco":25,"grupo":"Pães e lanches","sug":0},{"id":"rosca","nome":"Rosca húngara","un":"kg","total":10,"preco":25,"grupo":"Pães e lanches","sug":0},{"id":"enrol","nome":"Enroladinho de salsicha","un":"un","total":100,"preco":1.5,"grupo":"Pães e lanches","sug":0},{"id":"arroz","nome":"Arroz","un":"kg","total":10,"preco":6,"grupo":"Mercearia","sug":0},{"id":"macarrao","nome":"Macarrão","un":"kg","total":6,"preco":8,"grupo":"Mercearia","sug":0},{"id":"ftrigo","nome":"Farinha de trigo","un":"kg","total":2,"preco":6,"grupo":"Mercearia","sug":0},{"id":"fmand","nome":"Farinha de mandioca","un":"kg","total":4,"preco":8,"grupo":"Mercearia","sug":0},{"id":"bpalha","nome":"Batata palha","un":"pacote","total":6,"preco":10,"grupo":"Mercearia","sug":0},{"id":"molho","nome":"Molho de tomate","un":"pacote","total":4,"preco":3,"grupo":"Mercearia","sug":0},{"id":"creme","nome":"Creme de leite","un":"caixinha","total":16,"preco":4,"grupo":"Mercearia","sug":0},{"id":"leite","nome":"Leite integral","un":"litro","total":6,"preco":5,"grupo":"Bebidas","sug":0},{"id":"nescau","nome":"Achocolatado","un":"pacote","total":4,"preco":15,"grupo":"Bebidas","sug":1},{"id":"cafe","nome":"Café","un":"pacote","total":4,"preco":25,"grupo":"Bebidas","sug":1},{"id":"suco","nome":"Suco em pó","un":"pacote","total":40,"preco":1.5,"grupo":"Bebidas","sug":1},{"id":"refri","nome":"Refrigerante 2 L","un":"un","total":20,"preco":8,"grupo":"Bebidas","sug":1},{"id":"batata","nome":"Batata inglesa","un":"kg","total":8,"preco":6,"grupo":"Hortifrúti","sug":0},{"id":"cebola","nome":"Cebola","un":"kg","total":10,"preco":6,"grupo":"Hortifrúti","sug":0},{"id":"cenoura","nome":"Cenoura","un":"kg","total":6,"preco":6,"grupo":"Hortifrúti","sug":0},{"id":"mandioca","nome":"Mandioca","un":"kg","total":6,"preco":5,"grupo":"Hortifrúti","sug":0},{"id":"repolho","nome":"Repolho grande","un":"un","total":6,"preco":6,"grupo":"Hortifrúti","sug":0},{"id":"alface","nome":"Alface","un":"pé","total":10,"preco":3,"grupo":"Hortifrúti","sug":0},{"id":"alho","nome":"Alho","un":"kg","total":2,"preco":30,"grupo":"Hortifrúti","sug":1},{"id":"banana","nome":"Banana","un":"dúzia","total":6,"preco":8,"grupo":"Frutas","sug":0},{"id":"laranja","nome":"Laranja","un":"dúzia","total":6,"preco":6,"grupo":"Frutas","sug":0},{"id":"melancia","nome":"Melancia","un":"un","total":2,"preco":20,"grupo":"Frutas","sug":0}];
   var M_PRAZO=new Date('2027-01-31T23:59:00-03:00').getTime(),M_PTS=300,M_BONUS=50;var mDoc={entregas:[]};
   function mItens(){return (mDoc.itens&&mDoc.itens.length)?mDoc.itens:M_ITENS}
-  function mCalc(){var it=mItens(),vt=0;it.forEach(function(i){vt+=i.total/2*i.preco});var r={a:{},b:{}};
+  function mCalc(){var it=mItens(),vt=0,N=EQS().length;it.forEach(function(i){vt+=i.total/N*i.preco});var r={};EQS().forEach(function(k){r[k]={}});
     (mDoc.entregas||[]).forEach(function(e){var i=it.filter(function(x){return x.id===e.item})[0];if(!i||!r[e.eq])return;var q=e.valor?(+e.valor/i.preco):(+e.qtd||0);r[e.eq][e.item]=(r[e.eq][e.item]||0)+q});
-    var o={};['a','b'].forEach(function(k){var v=0,pts=0,comp=0;it.forEach(function(i){var meta=i.total/2,q=Math.min(meta,r[k][i.id]||0);v+=q*i.preco;pts+=M_PTS*(q*i.preco)/vt;if(q>=meta)comp++});
+    var o={};EQS().forEach(function(k){var v=0,pts=0,comp=0;it.forEach(function(i){var meta=i.total/N,q=Math.min(meta,r[k][i.id]||0);v+=q*i.preco;pts+=M_PTS*(q*i.preco)/vt;if(q>=meta)comp++});
       var pc=vt?v/vt:0;pts=Math.round(pts)+(pc>=0.999?M_BONUS:0);o[k]={q:r[k],valor:v,pc:pc,pts:pts,comp:comp}});o.vt=vt;o.it=it;return o}
   function fmtQ(n){return (Math.round(n*10)/10).toLocaleString('pt-BR')}
   function desenharMissao(){var c=mCalc(),box=$('#m-times');if(!box)return;box.replaceChildren();
-    ['a','b'].forEach(function(k){var d=document.createElement('div');d.className='mteq';d.style.borderColor=COR_EQ[k];
-      var n=document.createElement('div');n.className='n';n.style.color=COR_EQ[k];n.textContent=gconf[k];
+    EQS().forEach(function(k){var d=document.createElement('div');d.className='mteq';d.style.borderColor=COR_EQ[k];
+      var n=document.createElement('div');n.className='n';n.style.color=COR_EQ[k];n.textContent=(ICO_EQ[k]?ICO_EQ[k]+' ':'')+nomeEq(k);
       var pc=document.createElement('div');pc.className='pc';pc.textContent=Math.round(c[k].pc*100)+'%';var sm=document.createElement('small');sm.textContent='da lista';pc.appendChild(sm);
       var b=document.createElement('div');b.className='mbar';var bi=document.createElement('i');bi.style.width=Math.max(2,c[k].pc*100)+'%';bi.style.background=COR_EQ[k];b.appendChild(bi);
       var sub=document.createElement('div');sub.className='sub';sub.textContent=c[k].pts+' de '+(M_PTS+M_BONUS)+' pontos · '+c[k].comp+' de '+c.it.length+' itens completos · meta ≈ R$ '+(Math.round(c.vt/100)*100).toLocaleString('pt-BR');
@@ -1826,61 +1826,68 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
     var gs=$('#m-grupos');gs.replaceChildren();var grupos=[];c.it.forEach(function(i){if(grupos.indexOf(i.grupo)<0)grupos.push(i.grupo)});
     grupos.forEach(function(g){var its=c.it.filter(function(i){return i.grupo===g});var det=document.createElement('details');det.className='mgr';
       var su=document.createElement('summary');var tl=document.createElement('div');tl.textContent=g+' ';var sm=document.createElement('small');sm.textContent=its.length+' itens';tl.appendChild(sm);
-      var duo=document.createElement('div');duo.className='duo';['a','b'].forEach(function(k){var vm=0,ve=0;its.forEach(function(i){var m=i.total/2;vm+=m*i.preco;ve+=Math.min(m,c[k].q[i.id]||0)*i.preco});var sp=document.createElement('span');sp.style.background=COR_EQ[k]+'33';sp.style.color=COR_EQ[k];sp.textContent=Math.round(vm?ve/vm*100:0)+'%';duo.appendChild(sp)});
+      var duo=document.createElement('div');duo.className='duo';EQS().forEach(function(k){var vm=0,ve=0;its.forEach(function(i){var m=i.total/EQS().length;vm+=m*i.preco;ve+=Math.min(m,c[k].q[i.id]||0)*i.preco});var sp=document.createElement('span');sp.style.background=COR_EQ[k]+'33';sp.style.color=COR_EQ[k];sp.textContent=Math.round(vm?ve/vm*100:0)+'%';duo.appendChild(sp)});
       su.append(tl,duo);det.appendChild(su);
-      its.forEach(function(i){var m=i.total/2,row=document.createElement('div');row.className='mit';if((c.a.q[i.id]||0)>=m&&(c.b.q[i.id]||0)>=m)row.classList.add('ok');
+      its.forEach(function(i){var m=i.total/EQS().length,row=document.createElement('div');row.className='mit';if(EQS().every(function(k){return (c[k].q[i.id]||0)>=m}))row.classList.add('ok');
         var nm=document.createElement('div');nm.className='nm';nm.textContent=i.nome;var s2=document.createElement('small');s2.textContent='Meta por equipe: '+fmtQ(m)+' '+i.un+' · ref. R$ '+i.preco.toLocaleString('pt-BR',{minimumFractionDigits:i.preco%1?2:0})+'/'+i.un+(i.sug?' · quantidade sugerida':'');nm.appendChild(s2);
-        var bb2=document.createElement('div');bb2.className='bb';['a','b'].forEach(function(k){var q=c[k].q[i.id]||0;var l=document.createElement('div');l.className='bl';var br=document.createElement('div');br.className='mbar';var x=document.createElement('i');x.style.width=Math.min(100,q/m*100)+'%';x.style.background=COR_EQ[k];br.appendChild(x);var tx=document.createElement('span');tx.textContent=fmtQ(Math.min(q,999))+'/'+fmtQ(m);l.append(br,tx);bb2.appendChild(l)});
+        var bb2=document.createElement('div');bb2.className='bb';EQS().forEach(function(k){var q=c[k].q[i.id]||0;var l=document.createElement('div');l.className='bl';var br=document.createElement('div');br.className='mbar';var x=document.createElement('i');x.style.width=Math.min(100,q/m*100)+'%';x.style.background=COR_EQ[k];br.appendChild(x);var tx=document.createElement('span');tx.textContent=fmtQ(Math.min(q,999))+'/'+fmtQ(m);l.append(br,tx);bb2.appendChild(l)});
         row.append(nm,bb2);det.appendChild(row)});gs.appendChild(det)});
     var lg=$('#m-log');lg.replaceChildren();if(podeLancar){(mDoc.entregas||[]).slice().reverse().forEach(function(e,ri){var idx=mDoc.entregas.length-1-ri;var i=c.it.filter(function(x){return x.id===e.item})[0];var row=document.createElement('div');row.className='lanc';
-      var dot=document.createElement('i');dot.style.background=COR_EQ[e.eq]||'#888';var mm=document.createElement('div');mm.className='m';mm.textContent=(gconf[e.eq]||'')+' · '+(i?i.nome:e.item);var s3=document.createElement('small');s3.textContent=(e.valor?'R$ '+e.valor:fmtQ(e.qtd)+' '+(i?i.un:''))+' · '+(e.data||'').split('-').reverse().join('/');mm.appendChild(s3);
+      var dot=document.createElement('i');dot.style.background=COR_EQ[e.eq]||'#888';var mm=document.createElement('div');mm.className='m';mm.textContent=nomeEq(e.eq)+' · '+(i?i.nome:e.item);var s3=document.createElement('small');s3.textContent=(e.valor?'R$ '+e.valor:fmtQ(e.qtd)+' '+(i?i.un:''))+' · '+(e.data||'').split('-').reverse().join('/');mm.appendChild(s3);
       var x=document.createElement('button');x.className='del';x.type='button';x.textContent='Desfazer';x.onclick=async function(){if(x.dataset.c!=='1'){x.dataset.c='1';x.textContent='Confirmar';return}var arr=mDoc.entregas.slice();arr.splice(idx,1);try{await db.doc('gincana/cardapio').set(Object.assign({},mDoc,{entregas:arr}));toast('Entrega desfeita')}catch(er){toast('Não foi possível desfazer')}};
       row.append(dot,mm,x);lg.appendChild(row)})}}
-  $('#m-registrar').onclick=function(){var se=$('#m-eq');se.replaceChildren(new Option(gconf.a,'a'),new Option(gconf.b,'b'));var si=$('#m-item');si.replaceChildren();mItens().forEach(function(i){si.appendChild(new Option(i.nome+' ('+i.un+')',i.id))});$('#m-qtd').value=1;$('#m-valor').checked=false;$('#m-qtd-l').textContent='Quantidade';$('#dlg-m').showModal()};
+  $('#m-registrar').onclick=function(){var se=$('#m-eq');se.replaceChildren.apply(se,EQS().map(function(k){return new Option(nomeEq(k),k)}));var si=$('#m-item');si.replaceChildren();mItens().forEach(function(i){si.appendChild(new Option(i.nome+' ('+i.un+')',i.id))});$('#m-qtd').value=1;$('#m-valor').checked=false;$('#m-qtd-l').textContent='Quantidade';$('#dlg-m').showModal()};
   $('#m-valor').onchange=function(){$('#m-qtd-l').textContent=this.checked?'Valor entregue (R$)':'Quantidade'};
   $('#m-cancelar').onclick=function(){$('#dlg-m').close()};
   $('#m-salvar').onclick=async function(){if(!db)return;var q=parseFloat($('#m-qtd').value);if(!(q>0)){toast('Informe a quantidade');return}
     var e={eq:$('#m-eq').value,item:$('#m-item').value,data:hojeISO()};if($('#m-valor').checked)e.valor=Math.round(q);else e.qtd=q;
     try{await db.doc('gincana/cardapio').set(Object.assign({},mDoc,{entregas:(mDoc.entregas||[]).concat([e])}));toast('Entrega registrada');$('#dlg-m').close()}catch(er){toast('Não foi possível registrar')}};
   // ---------- gincana ----------
-  function totais(){var t={a:0,b:0},c={};CATS.forEach(function(k){c[k]={a:0,b:0}});
-    pontos.forEach(function(p){var v=Number(p.pontos)||0;if(t[p.equipe]==null)return;t[p.equipe]+=v;if(!c[p.categoria])c[p.categoria]={a:0,b:0};c[p.categoria][p.equipe]+=v});var mc=mCalc();c['Missão Cardápio']={a:mc.a.pts,b:mc.b.pts};t.a+=mc.a.pts;t.b+=mc.b.pts;return {t:t,c:c}}
-  function desenharGincana(){var r=totais();$('#g-titulo').textContent=gconf.nome||'Corrida da Fé';$('#g-premio').textContent=gconf.premio||'A definir pela liderança.';
-    ['a','b'].forEach(function(k){var el=document.querySelector('[data-time="'+k+'"]');el.style.background='linear-gradient(160deg,'+COR_EQ[k]+'33,var(--card) 60%)';el.style.borderColor=COR_EQ[k];
-      el.querySelector('.tn').textContent=gconf[k];var pts=el.querySelector('.pts');pts.firstChild.nodeValue=r.t[k].toLocaleString('pt-BR');
-      var outro=k==='a'?'b':'a';el.querySelector('.lider').hidden=!(r.t[k]>r.t[outro])});
+  function totais(){var t={},c={};EQS().forEach(function(k){t[k]=0});function z(){var o={};EQS().forEach(function(k){o[k]=0});return o}CATS.forEach(function(k){c[k]=z()});
+    pontos.forEach(function(p){var v=Number(p.pontos)||0;if(t[p.equipe]==null)return;t[p.equipe]+=v;if(!c[p.categoria])c[p.categoria]=z();c[p.categoria][p.equipe]+=v});
+    var mc=mCalc();c['Missão Cardápio']=z();EQS().forEach(function(k){c['Missão Cardápio'][k]=mc[k].pts;t[k]+=mc[k].pts});return {t:t,c:c}}
+  function desenharGincana(){var r=totais(),EQ=EQS();$('#g-titulo').textContent=gconf.nome||'Corrida da Fé';$('#g-premio').textContent=gconf.premio||'A definir pela liderança.';
+    var ord=EQ.slice().sort(function(x,y){return r.t[y]-r.t[x]});var max=r.t[ord[0]];var algum=ord.some(function(k){return r.t[k]>0});
+    var pl=$('#placar');pl.replaceChildren();EQ.forEach(function(k){var el=document.createElement('div');el.className='time card';el.dataset.time=k;el.style.background='linear-gradient(160deg,'+COR_EQ[k]+'33,var(--card) 60%)';el.style.borderColor=COR_EQ[k];
+      var lid=document.createElement('span');lid.className='lider';lid.textContent='Na frente';lid.hidden=!(algum&&r.t[k]===max&&ord.filter(function(x){return r.t[x]===max}).length===1);
+      var ic=document.createElement('div');ic.className='ico';ic.setAttribute('aria-hidden','true');ic.textContent=ICO_EQ[k]||'';
+      var tn=document.createElement('div');tn.className='tn';tn.style.color=COR_EQ[k];tn.textContent=nomeEq(k);
+      var pts=document.createElement('div');pts.className='pts';pts.textContent=r.t[k].toLocaleString('pt-BR');var sm=document.createElement('small');sm.textContent='pontos';pts.appendChild(sm);
+      var pos=document.createElement('div');pos.className='pos';pos.textContent=algum?(ord.indexOf(k)+1)+'º lugar':'Largada';
+      el.append(lid,ic,tn,pts,pos);pl.appendChild(el)});
     // trilha
-    var tr=$('#trilha');tr.replaceChildren();var W=Math.max(300,tr.clientWidth||600),H=120,meta=Math.max(1,Number(gconf.meta)||1000);
+    var tr=$('#trilha');tr.replaceChildren();var W=Math.max(300,tr.clientWidth||600),LH=46,H=24+EQ.length*LH,meta=Math.max(1,Number(gconf.meta)||1000);tr.style.height=H+'px';
     var ns='http://www.w3.org/2000/svg';var svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);
     function el(t,a){var e=document.createElementNS(ns,t);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
     var x0=20,x1=W-60;
-    [['a',34],['b',84]].forEach(function(q){var k=q[0],y=q[1];el('line',{x1:x0,x2:x1,y1:y,y2:y,stroke:'rgba(255,253,246,.12)','stroke-width':14,'stroke-linecap':'round'});
-      var f=Math.min(1,r.t[k]/meta);el('line',{x1:x0,x2:x0+(x1-x0)*f,y1:y,y2:y,stroke:COR_EQ[k],'stroke-width':14,'stroke-linecap':'round'});
-      el('circle',{cx:x0+(x1-x0)*f,cy:y,r:11,fill:'#FFFDF6',stroke:COR_EQ[k],'stroke-width':4});
-      var t=el('text',{x:x0,y:y-14,fill:'#B4ADC4','font-size':12,'font-family':'Nunito Sans,sans-serif'});t.textContent=gconf[k]+' · '+r.t[k]+' de '+meta+' pontos'});
-    for(var i=1;i<4;i++){var xx=x0+(x1-x0)*i/4;el('line',{x1:xx,x2:xx,y1:20,y2:98,stroke:'rgba(255,253,246,.15)','stroke-dasharray':'3 4'})}
-    el('rect',{x:x1+8,y:20,width:6,height:80,fill:'#FFFDF6'});
-    for(var j=0;j<5;j++)el('rect',{x:x1+14,y:20+j*16,width:8,height:8,fill:j%2?'#FFFDF6':'#17141F'}),el('rect',{x:x1+22,y:28+j*16,width:8,height:8,fill:j%2?'#FFFDF6':'#17141F'});
+    EQ.forEach(function(k,ix){var y=34+ix*LH;el('line',{x1:x0,x2:x1,y1:y,y2:y,stroke:'rgba(255,253,246,.12)','stroke-width':12,'stroke-linecap':'round'});
+      var f=Math.min(1,Math.max(0,r.t[k])/meta);el('line',{x1:x0,x2:x0+(x1-x0)*f,y1:y,y2:y,stroke:COR_EQ[k],'stroke-width':12,'stroke-linecap':'round'});
+      el('circle',{cx:x0+(x1-x0)*f,cy:y,r:10,fill:'#FFFDF6',stroke:COR_EQ[k],'stroke-width':4});
+      var t=el('text',{x:x0,y:y-13,fill:'#B4ADC4','font-size':12,'font-family':'Nunito Sans,sans-serif'});t.textContent=(ICO_EQ[k]?ICO_EQ[k]+' ':'')+nomeEq(k)+' · '+r.t[k]+' de '+meta+' pontos'});
+    for(var i=1;i<4;i++){var xx=x0+(x1-x0)*i/4;el('line',{x1:xx,x2:xx,y1:16,y2:H-8,stroke:'rgba(255,253,246,.15)','stroke-dasharray':'3 4'})}
+    el('rect',{x:x1+8,y:16,width:6,height:H-24,fill:'#FFFDF6'});
+    for(var j=0;j*16<H-24;j++)el('rect',{x:x1+14,y:16+j*16,width:8,height:8,fill:j%2?'#FFFDF6':'#17141F'}),el('rect',{x:x1+22,y:24+j*16,width:8,height:8,fill:j%2?'#FFFDF6':'#17141F'});
     tr.appendChild(svg);
     // categorias
     var cats=$('#cats');cats.replaceChildren();var temAlgo=false;
-    Object.keys(r.c).forEach(function(k){var a=r.c[k].a,b=r.c[k].b,s=a+b;if(!s)return;temAlgo=true;
-      var row=document.createElement('div');row.className='cat';var n=document.createElement('div');n.textContent=k;
-      var w=document.createElement('div');var d=document.createElement('div');d.className='duelo';var da=document.createElement('div');da.style.width=(a/s*100)+'%';da.style.background=COR_EQ.a;var dbb=document.createElement('div');dbb.style.width=(b/s*100)+'%';dbb.style.background=COR_EQ.b;d.append(da,dbb);
-      var l=document.createElement('div');l.className='duelo-l';var la=document.createElement('span');la.textContent=a;var lb=document.createElement('span');lb.textContent=b;l.append(la,lb);w.append(d,l);row.append(n,w);cats.appendChild(row)});
+    Object.keys(r.c).forEach(function(cat){var s=0;EQ.forEach(function(k){s+=Math.max(0,r.c[cat][k]||0)});if(!s)return;temAlgo=true;
+      var row=document.createElement('div');row.className='cat';var n=document.createElement('div');n.textContent=cat;
+      var w=document.createElement('div');var d=document.createElement('div');d.className='duelo';var l=document.createElement('div');l.className='duelo-l';
+      EQ.forEach(function(k){var v=Math.max(0,r.c[cat][k]||0);var seg=document.createElement('div');seg.style.width=(v/s*100)+'%';seg.style.background=COR_EQ[k];d.appendChild(seg);var la=document.createElement('span');la.style.color=COR_EQ[k];la.textContent=(ICO_EQ[k]||nomeEq(k))+' '+(r.c[cat][k]||0);l.appendChild(la)});
+      w.append(d,l);row.append(n,w);cats.appendChild(row)});
     if(!temAlgo){var v=document.createElement('p');v.className='vazio';v.textContent='O duelo aparece aqui depois dos primeiros pontos lançados.';cats.appendChild(v)}
     // feed
     var feed=$('#feed');feed.replaceChildren();
     pontos.slice().sort(function(x,y){return (y.data||'').localeCompare(x.data||'')}).forEach(function(p){
       var row=document.createElement('div');row.className='lanc';var i=document.createElement('i');i.style.background=COR_EQ[p.equipe]||'#888';
-      var m=document.createElement('div');m.className='m';m.textContent=(gconf[p.equipe]||'')+' · '+(p.categoria||'');var s=document.createElement('small');s.textContent=(p.motivo||'')+' · '+(p.data||'').split('-').reverse().join('/');m.appendChild(s);
-      var v=document.createElement('div');v.className='v';v.style.color=(Number(p.pontos)>=0)?COR_EQ[p.equipe]:'var(--apagado)';v.textContent=(Number(p.pontos)>0?'+':'')+p.pontos;
+      var m=document.createElement('div');m.className='m';m.textContent=nomeEq(p.equipe)+' · '+(p.categoria||'');var s=document.createElement('small');s.textContent=(p.motivo||'')+' · '+(p.data||'').split('-').reverse().join('/');m.appendChild(s);
+      var v=document.createElement('div');v.className='v';v.style.color=(Number(p.pontos)>=0)?(COR_EQ[p.equipe]||'#888'):'var(--apagado)';v.textContent=(Number(p.pontos)>0?'+':'')+p.pontos;
       row.append(i,m,v);
       if(podeLancar){var x=document.createElement('button');x.className='del';x.type='button';x.textContent='Desfazer';x.onclick=async function(){if(x.dataset.c!=='1'){x.dataset.c='1';x.textContent='Confirmar';return}try{await db.doc('pontos/'+p.id).delete();toast('Lançamento desfeito')}catch(e){toast('Não foi possível desfazer')}};row.appendChild(x)}
       feed.appendChild(row)});
     if(!pontos.length){var v2=document.createElement('p');v2.className='vazio';v2.textContent='Nenhum ponto lançado ainda. O placar começa a contar no primeiro lançamento do comitê.';feed.appendChild(v2)}
     // form
-    var se=$('#f-equipe'),cur=se.value;se.replaceChildren(new Option(gconf.a,'a'),new Option(gconf.b,'b'));if(cur)se.value=cur;
+    var se=$('#f-equipe'),cur=se.value;se.replaceChildren.apply(se,EQ.map(function(k){return new Option(nomeEq(k),k)}));if(cur&&EQ.indexOf(cur)>=0)se.value=cur;
     var sc=$('#f-cat');if(!sc.options.length)CATS.forEach(function(c){sc.appendChild(new Option(c,c))});
     $('#form-card').hidden=!podeLancar;desenharMissao();
   }
@@ -1891,9 +1898,9 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
       var uid=user&&user.id?await user.id():null;
       await db.collection('pontos').add({equipe:$('#f-equipe').value,categoria:$('#f-cat').value,pontos:v,motivo:mot,data:d,por:uid||null});
       $('#f-motivo').value='';toast('Pontos lançados')}catch(e){toast('Não foi possível lançar: '+(e&&e.message||'tente de novo'))}btn.disabled=false});
-  document.querySelectorAll('[data-editar="gincana"]').forEach(function(b){b.onclick=function(){$('#g-nome').value=gconf.nome||'';$('#g-a').value=gconf.a;$('#g-b').value=gconf.b;$('#g-meta').value=gconf.meta;$('#g-premio-in').value=gconf.premio;$('#dlg-g').showModal()}});
+  document.querySelectorAll('[data-editar="gincana"]').forEach(function(b){b.onclick=function(){$('#g-nome').value=gconf.nome||'';var ge=$('#g-eqs');ge.replaceChildren();EQS().forEach(function(k,ix){var l=document.createElement('label');l.className='campo';l.textContent='Equipe '+(ix+1)+' '+(ICO_EQ[k]||'');var inp=document.createElement('input');inp.type='text';inp.maxLength=30;inp.dataset.k=k;inp.value=nomeEq(k);l.appendChild(inp);ge.appendChild(l)});$('#g-meta').value=gconf.meta;$('#g-premio-in').value=gconf.premio;$('#dlg-g').showModal()}});
   $('#g-cancelar').onclick=function(){$('#dlg-g').close()};
-  $('#g-salvar').onclick=async function(){if(!db)return;try{await db.doc('gincana/config').set({nome:$('#g-nome').value.trim()||'Corrida da Fé',a:$('#g-a').value.trim()||'Equipe A',b:$('#g-b').value.trim()||'Equipe B',meta:Math.max(10,parseInt($('#g-meta').value,10)||1000),premio:$('#g-premio-in').value.trim()||'A definir pela liderança.'});toast('Salvo');$('#dlg-g').close()}catch(e){toast('Não foi possível salvar')}};
+  $('#g-salvar').onclick=async function(){if(!db)return;try{var cf={nome:$('#g-nome').value.trim()||'Corrida da Fé',equipes:EQS().slice()};document.querySelectorAll('#g-eqs input').forEach(function(x){cf[x.dataset.k]=x.value.trim()||nomeEq(x.dataset.k)});await db.doc('gincana/config').set(Object.assign(cf,{meta:Math.max(10,parseInt($('#g-meta').value,10)||1000),premio:$('#g-premio-in').value.trim()||'A definir pela liderança.'}));toast('Salvo');$('#dlg-g').close()}catch(e){toast('Não foi possível salvar')}};
 
   // ---------- finanças ----------
   function desenharFin(){if(!fin)return;var f=fin;var total=f.pago+f.caixa,pct=total/f.meta,falta=Math.max(0,f.meta-total);
