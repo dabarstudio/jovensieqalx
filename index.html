@@ -475,6 +475,16 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
 .ct-prep{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}.ct-prep div{background:var(--fundo2);border-radius:10px;padding:8px 10px;font-size:13px}.ct-prep b{font:400 24px var(--display);color:var(--amar);margin-right:6px}
 .ct-cfg-it{display:grid;grid-template-columns:auto 1fr 90px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--linha);font-size:14px}.ct-cfg-it input[type=number]{width:100%;font-size:15px;padding:8px;background:var(--fundo);color:var(--texto);border:1px solid var(--linha);border-radius:8px}
 .culto.sem{opacity:.62}.culto.adef .t{color:var(--apagado);font-style:italic}.culto.estudo .t{color:#9DB8E8}
+.eq-areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin:12px 0}
+.eq-area{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:14px;border-top:4px solid var(--c,var(--amar))}
+.eq-area h3{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--amar))}
+.eq-p{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:15px;font-weight:700;border-bottom:1px solid var(--linha)}.eq-p:last-child{border:0}.eq-p span{font-size:12px;font-weight:800}
+.eq-esc{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.eq-s{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;background:var(--fundo2);border-radius:12px;padding:10px 12px}
+.eq-s .d{font:400 26px/1 var(--display);text-align:center}.eq-s .d small{display:block;font:700 10px var(--corpo);color:var(--apagado);text-transform:uppercase}
+.eq-s .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:2px 12px;font-size:13px}.eq-s .f b{color:var(--amar)}
+.eq-s.sem{opacity:.6}.eq-s.prox{outline:2px solid var(--amar)}.eq-s .t{font-size:12px;color:var(--apagado);grid-column:1/-1;margin-top:2px}
+.eq-s mark{background:rgba(247,208,0,.25);color:inherit;border-radius:4px;padding:0 3px}
 </style>
 
 <header class="topo">
@@ -933,7 +943,7 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
     <h1>Gestão do ministério</h1>
     <div id="gestao-bloqueio" class="card"><h2>Acesso restrito</h2><p class="lead">Esta área é só para a liderança aprovada. Se você serve na liderança, peça acesso em “Meu perfil”.</p><a class="btn forte" href="#perfil">Ir para Meu perfil</a></div>
     <div id="gestao-conteudo" hidden>
-      <div class="chips gestao-tabs" role="tablist" aria-label="Seções da gestão"><button type="button" class="chip on" data-g="acoes" role="tab" aria-selected="true">Plano de ações</button><button type="button" class="chip" data-g="eventos" role="tab" aria-selected="false">Eventos</button><button type="button" class="chip" data-g="dados" role="tab" aria-selected="false">Painel de dados</button><button type="button" class="chip" data-g="acessos" role="tab" aria-selected="false" id="g-tab-acessos">Acessos <span class="badge" id="g-badge" hidden></span></button></div>
+      <div class="chips gestao-tabs" role="tablist" aria-label="Seções da gestão"><button type="button" class="chip on" data-g="acoes" role="tab" aria-selected="true">Plano de ações</button><button type="button" class="chip" data-g="eventos" role="tab" aria-selected="false">Eventos</button><button type="button" class="chip" data-g="dados" role="tab" aria-selected="false">Painel de dados</button><button type="button" class="chip" data-g="equipe" role="tab" aria-selected="false">Equipe 2027</button><button type="button" class="chip" data-g="acessos" role="tab" aria-selected="false" id="g-tab-acessos">Acessos <span class="badge" id="g-badge" hidden></span></button></div>
       <div class="g-sec" id="g-acoes">
         <div class="kp g-kp" id="ac-kp"></div>
         <div class="card"><div class="ac-topo"><h2>Andamento geral</h2><button type="button" class="btn forte" id="ac-nova">+ Nova ação</button></div><div class="ac-prog" id="ac-prog"></div><div class="ac-filtros"><label class="campo">Responsável<select id="ac-f-resp"><option value="">Todos</option></select></label><label class="campo">Área<select id="ac-f-area"><option value="">Todas</option></select></label></div></div>
@@ -976,6 +986,14 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
           <div class="card"><h2>Hábito de leitura</h2><div class="hb" id="pd-leit"></div><p class="aviso">Sem marcar leitura há mais de 7 dias:</p><div class="pd-lista" id="pd-sumidos"></div></div>
           <div class="card"><h2>Responsáveis cadastrados</h2><div class="pd-lista" id="pd-pais"></div></div>
         </div>
+      </div>
+      <div class="g-sec" id="g-equipe" hidden>
+        <div class="card"><h2>Equipe 2027</h2><p class="aviso">Só a liderança vê. ✅ confirmado · ⏳ a confirmar. A equipe ainda não foi divulgada aos jovens.</p><div class="g-kp kp" id="eq-kp" style="margin-top:10px"></div></div>
+        <div class="eq-areas" id="eq-areas"></div>
+        <div class="card"><div class="ac-topo"><h2>Escala do louvor · sábados</h2></div>
+          <div class="ac-filtros"><label class="campo">Mês<select id="eq-mes"></select></label><label class="campo">Pessoa<select id="eq-pessoa"></select></label></div>
+          <div class="eq-esc" id="eq-esc"></div>
+          <p class="aviso" style="margin-top:10px">Teclado: Duda em todos os sábados. Guitarra: Kelber.</p></div>
       </div>
       <div class="g-sec" id="g-acessos" hidden>
         <div class="card"><h2>Pedidos de acesso</h2><p class="aviso" id="ac-so-dono">Só quem administra o site pode aprovar ou remover acessos.</p><div class="pd-lista" id="pedidos-lista"></div></div>
@@ -1449,14 +1467,31 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
     AREAS.forEach(function(a){$('#ac-area').appendChild(new Option(a,a));$('#ac-f-area').appendChild(new Option(a,a))})})();
   function lideresNomes(){var n=perfis.filter(function(p){return p.grupo==='lideranca'||p.grupo==='pastora'||p.grupo==='lid2026'}).sort(ordenar).map(function(p){return p.nome});return ['Toda a liderança'].concat(n)}
   function ativarGestao(){document.querySelectorAll('.nav-lider').forEach(function(a){a.hidden=!editor});$('#gestao-bloqueio').hidden=editor;$('#gestao-conteudo').hidden=!editor}
-  document.querySelectorAll('.gestao-tabs .chip').forEach(function(b){b.onclick=function(){document.querySelectorAll('.gestao-tabs .chip').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',String(on))});['acoes','eventos','dados','acessos'].forEach(function(k){$('#g-'+k).hidden=k!==b.dataset.g});desenharGestao()}});
+  document.querySelectorAll('.gestao-tabs .chip').forEach(function(b){b.onclick=function(){document.querySelectorAll('.gestao-tabs .chip').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',String(on))});['acoes','eventos','dados','equipe','acessos'].forEach(function(k){$('#g-'+k).hidden=k!==b.dataset.g});desenharGestao()}});
   function hbarras(box,pares,cor){box.replaceChildren();var max=Math.max.apply(null,pares.map(function(p){return p[1]}).concat([1]));if(!pares.length||pares.every(function(p){return !p[1]})){var v=document.createElement('p');v.className='vazio';v.textContent='Sem dados ainda.';box.appendChild(v);return}
     pares.forEach(function(p){var r=document.createElement('div');r.className='hb-l';var n=document.createElement('span');n.textContent=p[0];var t=document.createElement('div');t.className='hb-t';var i=document.createElement('div');i.style.width=(p[1]/max*100)+'%';i.style.background=p[2]||cor||'var(--amar)';t.appendChild(i);var b=document.createElement('b');b.textContent=p[1];r.append(n,t,b);box.appendChild(r)})}
   function kps(box,itens){box.replaceChildren();itens.forEach(function(x){var d=document.createElement('div');d.className='k'+(x[2]?' '+x[2]:'');var b=document.createElement('b');b.textContent=x[0];var s2=document.createElement('span');s2.textContent=x[1];d.append(b,s2);box.appendChild(d)})}
   function chipPessoa(nome,extra){var d=document.createElement('div');d.className='pd-it';var b=document.createElement('b');b.textContent=nome;d.appendChild(b);if(extra){var s2=document.createElement('span');s2.textContent=extra;d.appendChild(s2)}return d}
   function desenharGestao(){if(!editor)return;var aberta=document.querySelector('.gestao-tabs .chip.on').dataset.g;
     var np=Object.keys(pedidos).length;var bd=$('#g-badge');bd.hidden=!np;bd.textContent=np;
-    if(aberta==='acoes')desenharAcoes();else if(aberta==='eventos')desenharEventos();else if(aberta==='dados')desenharDados();else desenharAcessos()}
+    if(aberta==='acoes')desenharAcoes();else if(aberta==='eventos')desenharEventos();else if(aberta==='dados')desenharDados();else if(aberta==='equipe')desenharEquipe27();else desenharAcessos()}
+
+  // ---------- equipe 2027 (só liderança) ----------
+  var eq27=null,eq27sub=false;var EQ_COR=['#F7D000','#3D6BFF','#E2231A','#A456C9'];
+  function desenharEquipe27(){if(!eq27sub&&db){eq27sub=true;db.doc('equipe27/2027').onSnapshot(function(s){eq27=s.exists?s.data():null;desenharEquipe27()},function(){})}
+    var box=$('#eq-areas');if(!eq27){box.replaceChildren();var v=document.createElement('p');v.className='vazio';v.textContent='Carregando a equipe…';box.appendChild(v);return}
+    var tot=0,ok=0;box.replaceChildren();(eq27.areas||[]).forEach(function(a,i){var c=document.createElement('div');c.className='eq-area';c.style.setProperty('--c',/Louvor/.test(a.n)?'#A456C9':EQ_COR[i%4]);var h=document.createElement('h3');h.textContent=a.n;c.appendChild(h);
+      a.p.forEach(function(p){tot++;if(p.ok)ok++;var r=document.createElement('div');r.className='eq-p';var n=document.createElement('div');n.textContent=p.n;var st=document.createElement('span');st.textContent=p.ok?'✅':'⏳ a confirmar';st.style.color=p.ok?'var(--ok)':'#FF8A9A';r.append(n,st);c.appendChild(r)});box.appendChild(c)});
+    kps($('#eq-kp'),[[tot,'funções preenchidas'],[ok,'confirmados','ok'],[tot-ok,'a confirmar',tot-ok?'alerta':'']]);
+    var esc=eq27.escala||{};var datas=Object.keys(esc).sort();var ms=$('#eq-mes'),ps=$('#eq-pessoa');
+    if(!ms.options.length){ms.appendChild(new Option('Todos',''));var vistos={};datas.forEach(function(d){var m=d.slice(0,7);if(!vistos[m]){vistos[m]=1;ms.appendChild(new Option(MES_NOME[+m.slice(5,7)],m))}});ms.value=hojeISO().slice(0,7)>'2027-01'?hojeISO().slice(0,7):'';ms.onchange=desenharEquipe27;
+      var pes={};datas.forEach(function(d){var e=esc[d];if(typeof e==='object')['min','vio','bat'].forEach(function(k){pes[e[k]]=1})});ps.appendChild(new Option('Todas',''));Object.keys(pes).sort().forEach(function(n){ps.appendChild(new Option(n,n))});ps.onchange=desenharEquipe27}
+    var lista=$('#eq-esc');lista.replaceChildren();var hoje=hojeISO();var prox=datas.filter(function(d){return d>=hoje})[0];var cult={};((agenda&&agenda.cultos)||[]).forEach(function(c){cult[c.data]=c});
+    datas.filter(function(d){if(ms.value&&d.slice(0,7)!==ms.value)return false;var e=esc[d];if(ps.value)return typeof e==='object'&&[e.min,e.vio,e.bat].indexOf(ps.value)>=0;return true}).forEach(function(d){var e=esc[d];var r=document.createElement('div');r.className='eq-s'+(typeof e==='string'?' sem':'')+(d===prox?' prox':'');
+      var dd=document.createElement('div');dd.className='d';dd.textContent=d.slice(8,10);var sm=document.createElement('small');sm.textContent=MES_NOME[+d.slice(5,7)].slice(0,3);dd.appendChild(sm);var f=document.createElement('div');f.className='f';
+      if(typeof e==='string'){var b0=document.createElement('b');b0.textContent=e;f.appendChild(b0)}else[['Ministro','min'],['Violão','vio'],['Bateria','bat'],['Teclado','tec']].forEach(function(x){var sp=document.createElement('span');sp.append(x[0]+': ');var nb=ps.value&&e[x[1]]===ps.value?document.createElement('mark'):document.createElement('b');nb.textContent=e[x[1]];sp.appendChild(nb);f.appendChild(sp)});
+      if(cult[d]){var t=document.createElement('div');t.className='t';t.textContent=cult[d].tema;f.appendChild(t)}r.append(dd,f);lista.appendChild(r)});
+    if(!lista.childElementCount){var v2=document.createElement('p');v2.className='vazio';v2.textContent='Nada para esse filtro.';lista.appendChild(v2)}}
   function desenharAcoes(){var hoje=hojeISO();var lista=Object.keys(acoesPlano).map(function(k){return Object.assign({id:k},acoesPlano[k])});
     var fr=$('#ac-f-resp');var atual=fr.value;fr.replaceChildren(new Option('Todos',''));lideresNomes().forEach(function(n){fr.appendChild(new Option(n,n))});fr.value=atual;
     var fa=$('#ac-f-area').value;var fl=lista.filter(function(a){return (!fr.value||a.resp===fr.value)&&(!fa||a.area===fa)});
