@@ -2,6 +2,7 @@
 (function(){
   var C=window.JOVENS_CFG||{};
   if(!C.url||!C.key||!window.supabase){console.warn('Supabase não configurado');return}
+  try{var hh=location.hash;var k=hh.indexOf('access_token=');if(k<0)k=hh.indexOf('error=');if(k>1&&hh.lastIndexOf('#',k)>0){history.replaceState(null,'',location.pathname+location.search+'#'+hh.slice(k))}}catch(e){}
   var sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true}});
   window.sbJovens=sb;
   var sessao=null;
@@ -75,7 +76,7 @@
     entrar:function(email,senha){return sb.auth.signInWithPassword({email:email,password:senha})},
     criar:function(email,senha,tipo,deJovem){return sb.auth.signUp({email:email,password:senha,options:{emailRedirectTo:location.origin+location.pathname,data:{tipo:tipo||'',deJovem:deJovem||''}}})},
     sair:function(){return sb.auth.signOut()},
-    esqueci:function(email){return sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+'#perfil'})},
+    esqueci:function(email){return sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname})},
     novaSenha:function(senha){return sb.auth.updateUser({password:senha})},
     sessao:function(){return pronto}};
 })();
