@@ -9,7 +9,7 @@
   var pronto=sb.auth.getSession().then(function(r){sessao=r.data&&r.data.session||null;idInicial=sessao&&sessao.user?sessao.user.id:null;return sessao});
   var recarregando=false;
   sb.auth.onAuthStateChange(function(ev,s){sessao=s;
-    if(ev==='PASSWORD_RECOVERY'){window.dispatchEvent(new CustomEvent('jovens-recuperar'));return}
+    if(ev==='PASSWORD_RECOVERY'){window.__jovensRecuperar=true;window.dispatchEvent(new CustomEvent('jovens-recuperar'));return}
     if(idInicial===undefined||recarregando)return;
     var agora=s&&s.user?s.user.id:null;
     if(agora!==idInicial&&(ev==='SIGNED_IN'||ev==='SIGNED_OUT')){recarregando=true;idInicial=agora;setTimeout(function(){location.reload()},80)}});

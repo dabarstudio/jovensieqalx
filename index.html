@@ -1207,7 +1207,7 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
 
 <script src="supabase.js"></script>
 <script src="config.js"></script>
-<script src="ponte.js"></script>
+<script src="ponte.js?v=vb1"></script>
 <script>
 (function(){
   var BRL=function(v,d){return Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d})};
@@ -2473,7 +2473,9 @@ button.link{all:unset;color:var(--amar);font-weight:800;cursor:pointer;text-deco
         else if(modoConta==='criar'&&!(r.data&&r.data.session))msgConta('Conta criada! Enviamos um link para o seu e-mail. Abra o link para ativar e depois entre aqui.');
         else{toast('Bem-vindo(a)!');location.hash='#perfil'}}catch(x){msgConta('Não foi possível agora. Tente de novo.')}b.disabled=false});
     $('#ct-esqueci').onclick=async function(){var e=$('#ct-email').value.trim();if(!e){msgConta('Digite seu e-mail acima e toque de novo.');return}var r=await jovensConta.esqueci(e);msgConta(r.error?'Não foi possível enviar agora.':'Enviamos um link para redefinir sua senha.')};
-    window.addEventListener('jovens-recuperar',function(){location.hash='#perfil';$('#form-conta').hidden=true;$('.conta-tabs').hidden=true;$('#form-nova-senha').hidden=false;$('#perfil-sem').hidden=false;$('#form-perfil').hidden=true});
+    function mostrarNovaSenha(){location.hash='#perfil';$('#form-conta').hidden=true;$('.conta-tabs').hidden=true;$('#form-nova-senha').hidden=false;$('#perfil-sem').hidden=false;$('#form-perfil').hidden=true;setTimeout(function(){try{$('#ns-senha').focus()}catch(e){}},300)}
+    window.addEventListener('jovens-recuperar',mostrarNovaSenha);if(window.__jovensRecuperar||/type=recovery/.test(location.hash+location.search))setTimeout(mostrarNovaSenha,800);
+    var bTroca=document.createElement('button');bTroca.type='button';bTroca.className='btn';bTroca.id='pf-trocar-senha';bTroca.textContent='🔑 Trocar senha';bTroca.onclick=mostrarNovaSenha;if($('#pf-sair'))$('#pf-sair').insertAdjacentElement('beforebegin',bTroca);
     $('#form-nova-senha').addEventListener('submit',async function(ev){ev.preventDefault();var r=await jovensConta.novaSenha($('#ns-senha').value);if(r.error)toast('Não foi possível trocar a senha');else{toast('Senha atualizada');location.reload()}});
     $('#pf-sair').onclick=function(){jovensConta.sair()};
     if(window.claude&&window.claude.use)window.claude.use('user').then(function(u){return u&&u.email()}).then(function(m){if(m)$('#pf-email').textContent='Conectado como '+m}).catch(function(){});
